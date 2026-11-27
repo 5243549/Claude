@@ -1,0 +1,247 @@
+{
+  "name": "order-fulfilment",
+  "title": "訂單處理 Order Fulfilment（輸入泳道順序刻意打亂）",
+  "lanes": [
+    {
+      "id": "finance",
+      "name": "Finance"
+    },
+    {
+      "id": "warehouse",
+      "name": "Warehouse"
+    },
+    {
+      "id": "customer",
+      "name": "Customer"
+    },
+    {
+      "id": "sales",
+      "name": "Sales"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "start",
+      "lane": "customer",
+      "label": "",
+      "type": "initial"
+    },
+    {
+      "id": "browse",
+      "lane": "customer",
+      "label": "Browse catalogue",
+      "type": "action"
+    },
+    {
+      "id": "place",
+      "lane": "customer",
+      "label": "Place order",
+      "type": "action"
+    },
+    {
+      "id": "receive",
+      "lane": "sales",
+      "label": "Receive order",
+      "type": "action"
+    },
+    {
+      "id": "check",
+      "lane": "sales",
+      "label": "In stock?",
+      "type": "decision"
+    },
+    {
+      "id": "backorder",
+      "lane": "sales",
+      "label": "Create back-order",
+      "type": "action"
+    },
+    {
+      "id": "notify",
+      "lane": "customer",
+      "label": "Receive delay notice",
+      "type": "action"
+    },
+    {
+      "id": "confirm",
+      "lane": "sales",
+      "label": "Confirm order",
+      "type": "action"
+    },
+    {
+      "id": "fork",
+      "lane": "sales",
+      "label": "",
+      "type": "fork"
+    },
+    {
+      "id": "invoice",
+      "lane": "finance",
+      "label": "Issue invoice",
+      "type": "action"
+    },
+    {
+      "id": "pay",
+      "lane": "customer",
+      "label": "Pay invoice",
+      "type": "action"
+    },
+    {
+      "id": "record",
+      "lane": "finance",
+      "label": "Record payment",
+      "type": "action"
+    },
+    {
+      "id": "pick",
+      "lane": "warehouse",
+      "label": "Pick items",
+      "type": "action"
+    },
+    {
+      "id": "pack",
+      "lane": "warehouse",
+      "label": "Pack parcel",
+      "type": "action"
+    },
+    {
+      "id": "ship",
+      "lane": "warehouse",
+      "label": "Ship parcel",
+      "type": "action"
+    },
+    {
+      "id": "join",
+      "lane": "sales",
+      "label": "",
+      "type": "join"
+    },
+    {
+      "id": "getparcel",
+      "lane": "customer",
+      "label": "Receive parcel",
+      "type": "action"
+    },
+    {
+      "id": "close",
+      "lane": "sales",
+      "label": "Close order",
+      "type": "action"
+    },
+    {
+      "id": "end",
+      "lane": "sales",
+      "label": "",
+      "type": "final"
+    }
+  ],
+  "edges": [
+    {
+      "id": "E1",
+      "from": "start",
+      "to": "browse"
+    },
+    {
+      "id": "E2",
+      "from": "browse",
+      "to": "place"
+    },
+    {
+      "id": "E3",
+      "from": "place",
+      "to": "receive"
+    },
+    {
+      "id": "E4",
+      "from": "receive",
+      "to": "check"
+    },
+    {
+      "id": "E5",
+      "from": "check",
+      "to": "confirm",
+      "label": "[yes]"
+    },
+    {
+      "id": "E6",
+      "from": "check",
+      "to": "backorder",
+      "label": "[no]"
+    },
+    {
+      "id": "E7",
+      "from": "backorder",
+      "to": "notify"
+    },
+    {
+      "id": "E8",
+      "from": "notify",
+      "to": "check"
+    },
+    {
+      "id": "E9",
+      "from": "confirm",
+      "to": "fork"
+    },
+    {
+      "id": "E10",
+      "from": "fork",
+      "to": "invoice"
+    },
+    {
+      "id": "E11",
+      "from": "fork",
+      "to": "pick"
+    },
+    {
+      "id": "E12",
+      "from": "invoice",
+      "to": "pay"
+    },
+    {
+      "id": "E13",
+      "from": "pay",
+      "to": "record"
+    },
+    {
+      "id": "E14",
+      "from": "record",
+      "to": "join"
+    },
+    {
+      "id": "E15",
+      "from": "pick",
+      "to": "pack"
+    },
+    {
+      "id": "E16",
+      "from": "pack",
+      "to": "ship"
+    },
+    {
+      "id": "E17",
+      "from": "ship",
+      "to": "getparcel"
+    },
+    {
+      "id": "E18",
+      "from": "ship",
+      "to": "join"
+    },
+    {
+      "id": "E19",
+      "from": "join",
+      "to": "close"
+    },
+    {
+      "id": "E20",
+      "from": "getparcel",
+      "to": "close"
+    },
+    {
+      "id": "E21",
+      "from": "close",
+      "to": "end"
+    }
+  ]
+}

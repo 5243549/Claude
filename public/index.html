@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Activity Diagram Editor</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="toolbar" role="toolbar" aria-label="Diagram tools">
+    <div class="group">
+      <span class="brand">Activity Layout</span>
+      <label class="field">範例
+        <select id="sample-select" title="載入範例（會執行自動排版）"></select>
+      </label>
+      <button data-action="random" title="產生隨機圖（30 節點 / 40 連線 / 4 泳道）">隨機圖</button>
+    </div>
+    <div class="group">
+      <button data-action="auto-layout" class="primary" title="重新執行智慧初始排版">自動排版</button>
+      <label class="check" title="自動排版時一併搜尋最佳泳道順序"><input type="checkbox" id="opt-lanes" checked> 最佳化泳道順序</label>
+    </div>
+    <div class="group">
+      <button data-action="mode-add-node" data-mode="addNode" title="點擊泳道放置新節點（或在泳道空白處雙擊）">＋ 節點</button>
+      <button data-action="mode-connect" data-mode="connect" title="依序點擊起點與終點節點（或從節點下方的圓點拖曳）">＋ 連線</button>
+      <button data-action="add-lane" title="新增泳道">＋ 泳道</button>
+      <button data-action="delete" title="刪除選取項目 (Delete)">刪除</button>
+    </div>
+    <div class="group">
+      <button data-action="undo" title="復原 (Ctrl+Z)">復原</button>
+      <button data-action="redo" title="重做 (Ctrl+Y)">重做</button>
+    </div>
+    <div class="group">
+      <button data-action="save" class="primary" title="儲存 (Ctrl+S)">儲存</button>
+      <button data-action="open" title="開啟已儲存的圖">開啟</button>
+      <button data-action="import" title="匯入 JSON（有座標則還原，無座標則自動排版）">匯入</button>
+      <button data-action="export-json" title="下載 JSON">匯出 JSON</button>
+      <button data-action="export-svg" title="下載 SVG 圖片">匯出 SVG</button>
+    </div>
+    <div class="group">
+      <button data-action="fit" title="符合視窗">符合視窗</button>
+      <span id="zoom-label" class="muted">100%</span>
+    </div>
+  </header>
+
+  <main>
+    <div id="canvas-wrap">
+      <svg id="canvas" xmlns="http://www.w3.org/2000/svg" tabindex="0" aria-label="Activity diagram canvas"></svg>
+      <div id="mode-hint" hidden></div>
+      <div id="toast" role="status" aria-live="polite"></div>
+    </div>
+    <aside id="sidebar">
+      <section>
+        <h2>文件</h2>
+        <div class="row"><label for="doc-name">名稱</label><input id="doc-name" type="text" spellcheck="false"></div>
+        <div id="doc-status" class="muted small"></div>
+      </section>
+      <section id="props"></section>
+      <section>
+        <h2>排版品質指標</h2>
+        <table id="metrics" class="metrics"></table>
+        <div id="layout-info" class="muted small"></div>
+      </section>
+      <section class="help">
+        <h2>操作說明</h2>
+        <ul>
+          <li>拖曳<b>節點</b>移動；拖到其他泳道即改變所屬泳道</li>
+          <li>拖曳<b>泳道標題</b>改變泳道順序，或用 ◀ ▶</li>
+          <li>拖曳泳道<b>右邊界</b>調整寬度</li>
+          <li>點選<b>連線</b>後拖曳方形把手，可上下 / 左右移動該段路徑</li>
+          <li>從節點下方的<b>圓點</b>拖到另一節點即新增連線</li>
+          <li>在泳道空白處<b>雙擊</b>新增節點；雙擊節點編輯文字</li>
+          <li>拖曳空白處平移，滾輪縮放</li>
+          <li>Ctrl+S 儲存、Ctrl+Z 復原、Delete 刪除</li>
+        </ul>
+      </section>
+    </aside>
+  </main>
+
+  <dialog id="open-dialog">
+    <form method="dialog">
+      <h2>開啟已儲存的圖</h2>
+      <ul id="saved-list"></ul>
+      <div class="dialog-actions"><button value="cancel">關閉</button></div>
+    </form>
+  </dialog>
+  <input type="file" id="file-input" accept=".json,application/json" hidden>
+
+  <script src="js/layout-engine.js"></script>
+  <script src="js/model.js"></script>
+  <script src="js/samples.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/editor.js"></script>
+</body>
+</html>

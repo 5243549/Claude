@@ -1,0 +1,406 @@
+{
+  "name": "random-30n-40e-4l-s1",
+  "title": "隨機 30 節點 / 40 連線 / 4 泳道 (seed 1)",
+  "lanes": [
+    {
+      "id": "L2",
+      "name": "Sales"
+    },
+    {
+      "id": "L1",
+      "name": "Customer"
+    },
+    {
+      "id": "L4",
+      "name": "Finance"
+    },
+    {
+      "id": "L3",
+      "name": "Warehouse"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "N1",
+      "lane": "L1",
+      "label": "Step 1",
+      "type": "initial"
+    },
+    {
+      "id": "N2",
+      "lane": "L1",
+      "label": "Step 2",
+      "type": "action"
+    },
+    {
+      "id": "N3",
+      "lane": "L4",
+      "label": "Step 3",
+      "type": "action"
+    },
+    {
+      "id": "N4",
+      "lane": "L3",
+      "label": "Step 4",
+      "type": "action"
+    },
+    {
+      "id": "N5",
+      "lane": "L4",
+      "label": "Step 5",
+      "type": "action"
+    },
+    {
+      "id": "N6",
+      "lane": "L4",
+      "label": "Step 6",
+      "type": "action"
+    },
+    {
+      "id": "N7",
+      "lane": "L3",
+      "label": "Step 7",
+      "type": "action"
+    },
+    {
+      "id": "N8",
+      "lane": "L1",
+      "label": "Step 8",
+      "type": "action"
+    },
+    {
+      "id": "N9",
+      "lane": "L1",
+      "label": "Step 9",
+      "type": "action"
+    },
+    {
+      "id": "N10",
+      "lane": "L1",
+      "label": "Step 10",
+      "type": "action"
+    },
+    {
+      "id": "N11",
+      "lane": "L1",
+      "label": "Step 11",
+      "type": "action"
+    },
+    {
+      "id": "N12",
+      "lane": "L1",
+      "label": "Step 12",
+      "type": "action"
+    },
+    {
+      "id": "N13",
+      "lane": "L1",
+      "label": "Step 13",
+      "type": "action"
+    },
+    {
+      "id": "N14",
+      "lane": "L1",
+      "label": "Step 14",
+      "type": "action"
+    },
+    {
+      "id": "N15",
+      "lane": "L1",
+      "label": "Step 15",
+      "type": "action"
+    },
+    {
+      "id": "N16",
+      "lane": "L1",
+      "label": "Step 16",
+      "type": "action"
+    },
+    {
+      "id": "N17",
+      "lane": "L1",
+      "label": "Step 17",
+      "type": "action"
+    },
+    {
+      "id": "N18",
+      "lane": "L2",
+      "label": "Step 18",
+      "type": "action"
+    },
+    {
+      "id": "N19",
+      "lane": "L2",
+      "label": "Step 19",
+      "type": "action"
+    },
+    {
+      "id": "N20",
+      "lane": "L2",
+      "label": "Step 20",
+      "type": "action"
+    },
+    {
+      "id": "N21",
+      "lane": "L3",
+      "label": "Step 21",
+      "type": "action"
+    },
+    {
+      "id": "N22",
+      "lane": "L2",
+      "label": "Step 22",
+      "type": "action"
+    },
+    {
+      "id": "N23",
+      "lane": "L1",
+      "label": "Step 23",
+      "type": "action"
+    },
+    {
+      "id": "N24",
+      "lane": "L2",
+      "label": "Step 24",
+      "type": "action"
+    },
+    {
+      "id": "N25",
+      "lane": "L2",
+      "label": "Step 25",
+      "type": "action"
+    },
+    {
+      "id": "N26",
+      "lane": "L1",
+      "label": "Step 26",
+      "type": "action"
+    },
+    {
+      "id": "N27",
+      "lane": "L1",
+      "label": "Step 27",
+      "type": "action"
+    },
+    {
+      "id": "N28",
+      "lane": "L1",
+      "label": "Step 28",
+      "type": "action"
+    },
+    {
+      "id": "N29",
+      "lane": "L1",
+      "label": "Step 29",
+      "type": "action"
+    },
+    {
+      "id": "N30",
+      "lane": "L1",
+      "label": "Step 30",
+      "type": "final"
+    }
+  ],
+  "edges": [
+    {
+      "id": "E1",
+      "from": "N1",
+      "to": "N2"
+    },
+    {
+      "id": "E2",
+      "from": "N2",
+      "to": "N3"
+    },
+    {
+      "id": "E3",
+      "from": "N3",
+      "to": "N4"
+    },
+    {
+      "id": "E4",
+      "from": "N4",
+      "to": "N5"
+    },
+    {
+      "id": "E5",
+      "from": "N5",
+      "to": "N6"
+    },
+    {
+      "id": "E6",
+      "from": "N6",
+      "to": "N7"
+    },
+    {
+      "id": "E7",
+      "from": "N7",
+      "to": "N8"
+    },
+    {
+      "id": "E8",
+      "from": "N8",
+      "to": "N9"
+    },
+    {
+      "id": "E9",
+      "from": "N9",
+      "to": "N10"
+    },
+    {
+      "id": "E10",
+      "from": "N10",
+      "to": "N11"
+    },
+    {
+      "id": "E11",
+      "from": "N11",
+      "to": "N12"
+    },
+    {
+      "id": "E12",
+      "from": "N12",
+      "to": "N13"
+    },
+    {
+      "id": "E13",
+      "from": "N13",
+      "to": "N14"
+    },
+    {
+      "id": "E14",
+      "from": "N14",
+      "to": "N15"
+    },
+    {
+      "id": "E15",
+      "from": "N15",
+      "to": "N16"
+    },
+    {
+      "id": "E16",
+      "from": "N16",
+      "to": "N17"
+    },
+    {
+      "id": "E17",
+      "from": "N17",
+      "to": "N18"
+    },
+    {
+      "id": "E18",
+      "from": "N18",
+      "to": "N19"
+    },
+    {
+      "id": "E19",
+      "from": "N19",
+      "to": "N20"
+    },
+    {
+      "id": "E20",
+      "from": "N20",
+      "to": "N21"
+    },
+    {
+      "id": "E21",
+      "from": "N21",
+      "to": "N22"
+    },
+    {
+      "id": "E22",
+      "from": "N22",
+      "to": "N23"
+    },
+    {
+      "id": "E23",
+      "from": "N23",
+      "to": "N24"
+    },
+    {
+      "id": "E24",
+      "from": "N24",
+      "to": "N25"
+    },
+    {
+      "id": "E25",
+      "from": "N25",
+      "to": "N26"
+    },
+    {
+      "id": "E26",
+      "from": "N26",
+      "to": "N27"
+    },
+    {
+      "id": "E27",
+      "from": "N27",
+      "to": "N28"
+    },
+    {
+      "id": "E28",
+      "from": "N28",
+      "to": "N29"
+    },
+    {
+      "id": "E29",
+      "from": "N29",
+      "to": "N30"
+    },
+    {
+      "id": "E30",
+      "from": "N22",
+      "to": "N20"
+    },
+    {
+      "id": "E31",
+      "from": "N7",
+      "to": "N6"
+    },
+    {
+      "id": "E32",
+      "from": "N3",
+      "to": "N7"
+    },
+    {
+      "id": "E33",
+      "from": "N26",
+      "to": "N28"
+    },
+    {
+      "id": "E34",
+      "from": "N13",
+      "to": "N16"
+    },
+    {
+      "id": "E35",
+      "from": "N20",
+      "to": "N25"
+    },
+    {
+      "id": "E36",
+      "from": "N28",
+      "to": "N30"
+    },
+    {
+      "id": "E37",
+      "from": "N3",
+      "to": "N8"
+    },
+    {
+      "id": "E38",
+      "from": "N10",
+      "to": "N15"
+    },
+    {
+      "id": "E39",
+      "from": "N16",
+      "to": "N21"
+    },
+    {
+      "id": "E40",
+      "from": "N21",
+      "to": "N23"
+    }
+  ]
+}

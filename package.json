@@ -1,0 +1,14 @@
+{
+  "name": "activity-diagram-layout",
+  "version": "1.0.0",
+  "description": "Smart initial layout, interactive editing and layout persistence for UML activity diagrams with swimlanes",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test tests/*.test.js",
+    "bench": "node tools/benchmark.js --md docs/benchmark.md",
+    "samples": "node tools/export-samples.js"
+  },
+  "engines": { "node": ">=18" }
+}
