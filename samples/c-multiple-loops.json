@@ -1,0 +1,120 @@
+{
+  "name": "c-multiple-loops",
+  "title": "13. C 壓力測試 multiple_loops（8 節點 / 10 連線 / 3 泳道）",
+  "lanes": [
+    {
+      "id": "L3",
+      "name": "L3"
+    },
+    {
+      "id": "L1",
+      "name": "L1"
+    },
+    {
+      "id": "L2",
+      "name": "L2"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "A",
+      "lane": "L1",
+      "label": "Task A",
+      "type": "action"
+    },
+    {
+      "id": "B",
+      "lane": "L2",
+      "label": "Task B",
+      "type": "action"
+    },
+    {
+      "id": "C",
+      "lane": "L3",
+      "label": "Task C",
+      "type": "action"
+    },
+    {
+      "id": "D",
+      "lane": "L2",
+      "label": "Task D",
+      "type": "action"
+    },
+    {
+      "id": "E",
+      "lane": "L1",
+      "label": "Task E",
+      "type": "action"
+    },
+    {
+      "id": "F",
+      "lane": "L3",
+      "label": "Task F",
+      "type": "action"
+    },
+    {
+      "id": "G",
+      "lane": "L2",
+      "label": "Task G",
+      "type": "action"
+    },
+    {
+      "id": "H",
+      "lane": "L1",
+      "label": "Task H",
+      "type": "action"
+    }
+  ],
+  "edges": [
+    {
+      "id": "E1",
+      "from": "A",
+      "to": "B"
+    },
+    {
+      "id": "E2",
+      "from": "B",
+      "to": "C"
+    },
+    {
+      "id": "E3",
+      "from": "C",
+      "to": "D"
+    },
+    {
+      "id": "E4",
+      "from": "D",
+      "to": "E"
+    },
+    {
+      "id": "E5",
+      "from": "E",
+      "to": "F"
+    },
+    {
+      "id": "E6",
+      "from": "F",
+      "to": "G"
+    },
+    {
+      "id": "E7",
+      "from": "G",
+      "to": "H"
+    },
+    {
+      "id": "E8",
+      "from": "D",
+      "to": "B"
+    },
+    {
+      "id": "E9",
+      "from": "G",
+      "to": "E"
+    },
+    {
+      "id": "E10",
+      "from": "H",
+      "to": "A"
+    }
+  ]
+}

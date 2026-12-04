@@ -1,0 +1,627 @@
+{
+  "name": "b-service-provisioning",
+  "title": "10. 服務開通與回滾 Service Provisioning（B 壓力測試 · 40 節點 / 70 連線 / 6 泳道）",
+  "lanes": [
+    {
+      "id": "request",
+      "name": "Request desk"
+    },
+    {
+      "id": "data",
+      "name": "Data platform"
+    },
+    {
+      "id": "ops",
+      "name": "Operations"
+    },
+    {
+      "id": "security",
+      "name": "Security"
+    },
+    {
+      "id": "platform",
+      "name": "Platform"
+    },
+    {
+      "id": "network",
+      "name": "Network"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "audit",
+      "lane": "request",
+      "label": "Archive evidence",
+      "type": "final"
+    },
+    {
+      "id": "exit",
+      "lane": "ops",
+      "label": "Close change request",
+      "type": "merge"
+    },
+    {
+      "id": "verifyBackup",
+      "lane": "data",
+      "label": "Verify checkpoint",
+      "type": "action"
+    },
+    {
+      "id": "publish",
+      "lane": "request",
+      "label": "Publish availability",
+      "type": "action"
+    },
+    {
+      "id": "rollback",
+      "lane": "platform",
+      "label": "Decide rollback",
+      "type": "decision"
+    },
+    {
+      "id": "verifyOps",
+      "lane": "ops",
+      "label": "Check monitoring",
+      "type": "action"
+    },
+    {
+      "id": "verifyData",
+      "lane": "data",
+      "label": "Check migrated data",
+      "type": "action"
+    },
+    {
+      "id": "verifyRules",
+      "lane": "security",
+      "label": "Check permissions",
+      "type": "action"
+    },
+    {
+      "id": "verifyApp",
+      "lane": "platform",
+      "label": "Check service health",
+      "type": "action"
+    },
+    {
+      "id": "probe",
+      "lane": "network",
+      "label": "Run public probe",
+      "type": "action"
+    },
+    {
+      "id": "manual",
+      "lane": "ops",
+      "label": "Review maintenance window",
+      "type": "action"
+    },
+    {
+      "id": "deploy",
+      "lane": "platform",
+      "label": "Start deployment",
+      "type": "fork"
+    },
+    {
+      "id": "checkpoint",
+      "lane": "data",
+      "label": "Take database checkpoint",
+      "type": "action"
+    },
+    {
+      "id": "draftNotice",
+      "lane": "request",
+      "label": "Draft change notice",
+      "type": "action"
+    },
+    {
+      "id": "planJoin",
+      "lane": "ops",
+      "label": "Approve plan bundle",
+      "type": "join"
+    },
+    {
+      "id": "dataPlan",
+      "lane": "data",
+      "label": "Plan data migration",
+      "type": "action"
+    },
+    {
+      "id": "netPlan",
+      "lane": "network",
+      "label": "Plan routes",
+      "type": "action"
+    },
+    {
+      "id": "aclPlan",
+      "lane": "security",
+      "label": "Plan access rules",
+      "type": "action"
+    },
+    {
+      "id": "appPlan",
+      "lane": "platform",
+      "label": "Plan application",
+      "type": "action"
+    },
+    {
+      "id": "classify",
+      "lane": "ops",
+      "label": "Classify deployment",
+      "type": "decision"
+    },
+    {
+      "id": "ticket",
+      "lane": "request",
+      "label": "Register service request",
+      "type": "initial"
+    },
+    {
+      "id": "prepare",
+      "lane": "platform",
+      "label": "Start change planning",
+      "type": "fork"
+    },
+    {
+      "id": "exception",
+      "lane": "request",
+      "label": "Review exception",
+      "type": "action"
+    },
+    {
+      "id": "appCheck",
+      "lane": "ops",
+      "label": "Validate capacity",
+      "type": "action"
+    },
+    {
+      "id": "aclCheck",
+      "lane": "security",
+      "label": "Validate permissions",
+      "type": "action"
+    },
+    {
+      "id": "netCheck",
+      "lane": "network",
+      "label": "Validate connectivity",
+      "type": "action"
+    },
+    {
+      "id": "dataCheck",
+      "lane": "data",
+      "label": "Validate data policy",
+      "type": "action"
+    },
+    {
+      "id": "schedule",
+      "lane": "ops",
+      "label": "Schedule change",
+      "type": "decision"
+    },
+    {
+      "id": "announce",
+      "lane": "request",
+      "label": "Announce change",
+      "type": "action"
+    },
+    {
+      "id": "prepRules",
+      "lane": "security",
+      "label": "Stage rules",
+      "type": "action"
+    },
+    {
+      "id": "service",
+      "lane": "platform",
+      "label": "Deploy service",
+      "type": "action"
+    },
+    {
+      "id": "rules",
+      "lane": "security",
+      "label": "Apply permissions",
+      "type": "action"
+    },
+    {
+      "id": "network",
+      "lane": "network",
+      "label": "Apply routes",
+      "type": "action"
+    },
+    {
+      "id": "database",
+      "lane": "data",
+      "label": "Migrate data",
+      "type": "action"
+    },
+    {
+      "id": "observe",
+      "lane": "ops",
+      "label": "Start monitoring",
+      "type": "action"
+    },
+    {
+      "id": "verify",
+      "lane": "ops",
+      "label": "Evaluate deployment",
+      "type": "join"
+    },
+    {
+      "id": "evidence",
+      "lane": "request",
+      "label": "Collect change evidence",
+      "type": "action"
+    },
+    {
+      "id": "restore",
+      "lane": "data",
+      "label": "Restore prior data",
+      "type": "action"
+    },
+    {
+      "id": "removeRoutes",
+      "lane": "network",
+      "label": "Revert routes",
+      "type": "action"
+    },
+    {
+      "id": "approve",
+      "lane": "security",
+      "label": "Approve service",
+      "type": "action"
+    }
+  ],
+  "edges": [
+    {
+      "id": "E1",
+      "from": "ticket",
+      "to": "classify"
+    },
+    {
+      "id": "E2",
+      "from": "classify",
+      "to": "prepare"
+    },
+    {
+      "id": "E3",
+      "from": "classify",
+      "to": "exception"
+    },
+    {
+      "id": "E4",
+      "from": "prepare",
+      "to": "appPlan"
+    },
+    {
+      "id": "E5",
+      "from": "prepare",
+      "to": "aclPlan"
+    },
+    {
+      "id": "E6",
+      "from": "prepare",
+      "to": "netPlan"
+    },
+    {
+      "id": "E7",
+      "from": "prepare",
+      "to": "dataPlan"
+    },
+    {
+      "id": "E8",
+      "from": "appPlan",
+      "to": "appCheck"
+    },
+    {
+      "id": "E9",
+      "from": "appPlan",
+      "to": "netCheck"
+    },
+    {
+      "id": "E10",
+      "from": "aclPlan",
+      "to": "aclCheck"
+    },
+    {
+      "id": "E11",
+      "from": "aclPlan",
+      "to": "appCheck"
+    },
+    {
+      "id": "E12",
+      "from": "netPlan",
+      "to": "netCheck"
+    },
+    {
+      "id": "E13",
+      "from": "netPlan",
+      "to": "aclCheck"
+    },
+    {
+      "id": "E14",
+      "from": "dataPlan",
+      "to": "dataCheck"
+    },
+    {
+      "id": "E15",
+      "from": "dataPlan",
+      "to": "aclCheck"
+    },
+    {
+      "id": "E16",
+      "from": "appCheck",
+      "to": "planJoin"
+    },
+    {
+      "id": "E17",
+      "from": "appCheck",
+      "to": "draftNotice"
+    },
+    {
+      "id": "E18",
+      "from": "aclCheck",
+      "to": "planJoin"
+    },
+    {
+      "id": "E19",
+      "from": "netCheck",
+      "to": "planJoin"
+    },
+    {
+      "id": "E20",
+      "from": "dataCheck",
+      "to": "planJoin"
+    },
+    {
+      "id": "E21",
+      "from": "dataCheck",
+      "to": "checkpoint"
+    },
+    {
+      "id": "E22",
+      "from": "exception",
+      "to": "draftNotice"
+    },
+    {
+      "id": "E23",
+      "from": "exception",
+      "to": "manual"
+    },
+    {
+      "id": "E24",
+      "from": "planJoin",
+      "to": "schedule"
+    },
+    {
+      "id": "E25",
+      "from": "planJoin",
+      "to": "prepRules"
+    },
+    {
+      "id": "E26",
+      "from": "draftNotice",
+      "to": "announce"
+    },
+    {
+      "id": "E27",
+      "from": "checkpoint",
+      "to": "database"
+    },
+    {
+      "id": "E28",
+      "from": "checkpoint",
+      "to": "verifyBackup"
+    },
+    {
+      "id": "E29",
+      "from": "schedule",
+      "to": "deploy"
+    },
+    {
+      "id": "E30",
+      "from": "schedule",
+      "to": "manual"
+    },
+    {
+      "id": "E31",
+      "from": "announce",
+      "to": "evidence"
+    },
+    {
+      "id": "E32",
+      "from": "prepRules",
+      "to": "rules"
+    },
+    {
+      "id": "E33",
+      "from": "manual",
+      "to": "deploy"
+    },
+    {
+      "id": "E34",
+      "from": "deploy",
+      "to": "service"
+    },
+    {
+      "id": "E35",
+      "from": "deploy",
+      "to": "rules"
+    },
+    {
+      "id": "E36",
+      "from": "deploy",
+      "to": "network"
+    },
+    {
+      "id": "E37",
+      "from": "deploy",
+      "to": "database"
+    },
+    {
+      "id": "E38",
+      "from": "deploy",
+      "to": "observe"
+    },
+    {
+      "id": "E39",
+      "from": "service",
+      "to": "verifyApp"
+    },
+    {
+      "id": "E40",
+      "from": "service",
+      "to": "probe"
+    },
+    {
+      "id": "E41",
+      "from": "rules",
+      "to": "verifyRules"
+    },
+    {
+      "id": "E42",
+      "from": "rules",
+      "to": "verifyApp"
+    },
+    {
+      "id": "E43",
+      "from": "network",
+      "to": "probe"
+    },
+    {
+      "id": "E44",
+      "from": "network",
+      "to": "verifyRules"
+    },
+    {
+      "id": "E45",
+      "from": "database",
+      "to": "verifyData"
+    },
+    {
+      "id": "E46",
+      "from": "database",
+      "to": "verifyApp"
+    },
+    {
+      "id": "E47",
+      "from": "observe",
+      "to": "verifyOps"
+    },
+    {
+      "id": "E48",
+      "from": "observe",
+      "to": "verifyData"
+    },
+    {
+      "id": "E49",
+      "from": "probe",
+      "to": "verify"
+    },
+    {
+      "id": "E50",
+      "from": "probe",
+      "to": "evidence"
+    },
+    {
+      "id": "E51",
+      "from": "verifyApp",
+      "to": "verify"
+    },
+    {
+      "id": "E52",
+      "from": "verifyRules",
+      "to": "verify"
+    },
+    {
+      "id": "E53",
+      "from": "verifyData",
+      "to": "verify"
+    },
+    {
+      "id": "E54",
+      "from": "verifyOps",
+      "to": "verify"
+    },
+    {
+      "id": "E55",
+      "from": "verifyOps",
+      "to": "evidence"
+    },
+    {
+      "id": "E56",
+      "from": "verify",
+      "to": "rollback"
+    },
+    {
+      "id": "E57",
+      "from": "verify",
+      "to": "publish"
+    },
+    {
+      "id": "E58",
+      "from": "evidence",
+      "to": "audit"
+    },
+    {
+      "id": "E59",
+      "from": "rollback",
+      "to": "restore"
+    },
+    {
+      "id": "E60",
+      "from": "rollback",
+      "to": "removeRoutes"
+    },
+    {
+      "id": "E61",
+      "from": "rollback",
+      "to": "verifyBackup"
+    },
+    {
+      "id": "E62",
+      "from": "verifyBackup",
+      "to": "restore"
+    },
+    {
+      "id": "E63",
+      "from": "publish",
+      "to": "approve"
+    },
+    {
+      "id": "E64",
+      "from": "publish",
+      "to": "audit"
+    },
+    {
+      "id": "E65",
+      "from": "restore",
+      "to": "exit"
+    },
+    {
+      "id": "E66",
+      "from": "removeRoutes",
+      "to": "exit"
+    },
+    {
+      "id": "E67",
+      "from": "approve",
+      "to": "exit"
+    },
+    {
+      "id": "E68",
+      "from": "restore",
+      "to": "database",
+      "label": "Retry migration"
+    },
+    {
+      "id": "E69",
+      "from": "verifyRules",
+      "to": "prepRules",
+      "label": "Revise rules"
+    },
+    {
+      "id": "E70",
+      "from": "manual",
+      "to": "schedule",
+      "label": "Reschedule"
+    }
+  ]
+}

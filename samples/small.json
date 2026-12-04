@@ -1,86 +1,24 @@
 {
   "name": "small",
-  "title": "簡單範例 Small",
+  "title": "簡易登入驗證 Small",
   "lanes": [
-    {
-      "id": "a",
-      "name": "Student"
-    },
-    {
-      "id": "b",
-      "name": "System"
-    }
+    { "id": "b", "name": "System" },
+    { "id": "a", "name": "Student" }
   ],
   "nodes": [
-    {
-      "id": "s",
-      "lane": "a",
-      "label": "",
-      "type": "initial"
-    },
-    {
-      "id": "login",
-      "lane": "a",
-      "label": "Log in",
-      "type": "action"
-    },
-    {
-      "id": "auth",
-      "lane": "b",
-      "label": "Authenticate",
-      "type": "action"
-    },
-    {
-      "id": "ok",
-      "lane": "b",
-      "label": "Valid?",
-      "type": "decision"
-    },
-    {
-      "id": "menu",
-      "lane": "b",
-      "label": "Show menu",
-      "type": "action"
-    },
-    {
-      "id": "e",
-      "lane": "a",
-      "label": "",
-      "type": "final"
-    }
+    { "id": "s", "lane": "a", "label": "", "type": "initial" },
+    { "id": "login", "lane": "a", "label": "Log in" },
+    { "id": "auth", "lane": "b", "label": "Authenticate" },
+    { "id": "ok", "lane": "b", "label": "Valid?", "type": "decision" },
+    { "id": "menu", "lane": "b", "label": "Show menu" },
+    { "id": "e", "lane": "a", "label": "", "type": "final" }
   ],
   "edges": [
-    {
-      "id": "E1",
-      "from": "s",
-      "to": "login"
-    },
-    {
-      "id": "E2",
-      "from": "login",
-      "to": "auth"
-    },
-    {
-      "id": "E3",
-      "from": "auth",
-      "to": "ok"
-    },
-    {
-      "id": "E4",
-      "from": "ok",
-      "to": "menu",
-      "label": "[yes]"
-    },
-    {
-      "id": "E5",
-      "from": "ok",
-      "to": "login",
-      "label": "[no]"
-    },
-    {
-      "id": "E6",
-      "from": "menu",
-      "to": "e"
-    }
+    { "id": "E1", "from": "s", "to": "login" },
+    { "id": "E2", "from": "login", "to": "auth" },
+    { "id": "E3", "from": "auth", "to": "ok" },
+    { "id": "E4", "from": "ok", "to": "menu", "label": "[yes]" },
+    { "id": "E5", "from": "ok", "to": "login", "label": "[no]" },
+    { "id": "E6", "from": "menu", "to": "e" }
   ]
 }

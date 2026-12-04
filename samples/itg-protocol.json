@@ -1,0 +1,39 @@
+{
+  "id": "itg-protocol",
+  "name": "ITG Concurrent Handshake & Recovery",
+  "has_saved_layout": false,
+  "swimlanes": [
+    { "id": "worker_b", "name": "Worker B" },
+    { "id": "client", "name": "Client" },
+    { "id": "worker_a", "name": "Worker A" },
+    { "id": "broker", "name": "Message Broker" }
+  ],
+  "nodes": [
+    { "id": "c1", "label": "Init Session", "swimlane": "client" },
+    { "id": "b1", "label": "Route Request", "swimlane": "broker" },
+    { "id": "b2", "label": "Select Mode", "swimlane": "broker", "type": "decision" },
+    { "id": "wa1", "label": "Acquire Shard A", "swimlane": "worker_a" },
+    { "id": "wa2", "label": "Compute Slice A", "swimlane": "worker_a" },
+    { "id": "wb1", "label": "Acquire Shard B", "swimlane": "worker_b" },
+    { "id": "wb2", "label": "Compute Slice B", "swimlane": "worker_b" },
+    { "id": "b3", "label": "Fast Cache Hit", "swimlane": "broker" },
+    { "id": "b4", "label": "Join & Verify", "swimlane": "broker" },
+    { "id": "c2", "label": "Audit Failure", "swimlane": "client" },
+    { "id": "c3", "label": "Commit Ack", "swimlane": "client" }
+  ],
+  "edges": [
+    { "id": "e1", "source": "c1", "target": "b1" },
+    { "id": "e2", "source": "b1", "target": "b2" },
+    { "id": "e3", "source": "b2", "target": "wa1", "label": "[parallel]" },
+    { "id": "e4", "source": "b2", "target": "wb1", "label": "[parallel]" },
+    { "id": "e5", "source": "b2", "target": "b3", "label": "[cached]" },
+    { "id": "e6", "source": "wa1", "target": "wa2" },
+    { "id": "e7", "source": "wb1", "target": "wb2" },
+    { "id": "e8", "source": "wa2", "target": "b4" },
+    { "id": "e9", "source": "wb2", "target": "b4" },
+    { "id": "e10", "source": "b3", "target": "b4" },
+    { "id": "e11", "source": "b4", "target": "c2", "label": "[mismatch]" },
+    { "id": "e12", "source": "c2", "target": "b1", "label": "[re-dispatch]" },
+    { "id": "e13", "source": "b4", "target": "c3", "label": "[valid]" }
+  ]
+}

@@ -1,0 +1,353 @@
+{
+  "name": "b-cargo-diversion",
+  "title": "8. 貨櫃改道通關 Cargo Diversion（B 壓力測試 · 24 節點 / 36 連線 / 4 泳道）",
+  "lanes": [
+    {
+      "id": "carrier",
+      "name": "Carrier"
+    },
+    {
+      "id": "customs",
+      "name": "Customs"
+    },
+    {
+      "id": "yard",
+      "name": "Yard"
+    },
+    {
+      "id": "dispatch",
+      "name": "Dispatch"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "handoff",
+      "lane": "carrier",
+      "label": "Hand off cargo",
+      "type": "final"
+    },
+    {
+      "id": "audit",
+      "lane": "carrier",
+      "label": "Store movement log",
+      "type": "action"
+    },
+    {
+      "id": "escalate",
+      "lane": "dispatch",
+      "label": "Review hold",
+      "type": "action"
+    },
+    {
+      "id": "release",
+      "lane": "customs",
+      "label": "Authorize release",
+      "type": "merge"
+    },
+    {
+      "id": "reject",
+      "lane": "dispatch",
+      "label": "Record route conflict",
+      "type": "action"
+    },
+    {
+      "id": "permit",
+      "lane": "customs",
+      "label": "Approve movement",
+      "type": "join"
+    },
+    {
+      "id": "route",
+      "lane": "dispatch",
+      "label": "Synchronize transfers",
+      "type": "join"
+    },
+    {
+      "id": "hazard",
+      "lane": "customs",
+      "label": "Screen hazards",
+      "type": "action"
+    },
+    {
+      "id": "papers",
+      "lane": "customs",
+      "label": "Check declarations",
+      "type": "action"
+    },
+    {
+      "id": "capacity",
+      "lane": "yard",
+      "label": "Check yard capacity",
+      "type": "action"
+    },
+    {
+      "id": "book",
+      "lane": "carrier",
+      "label": "Reserve transfer slot",
+      "type": "action"
+    },
+    {
+      "id": "manifest",
+      "lane": "dispatch",
+      "label": "Assess manifest",
+      "type": "decision"
+    },
+    {
+      "id": "arrival",
+      "lane": "carrier",
+      "label": "Log vessel arrival",
+      "type": "initial"
+    },
+    {
+      "id": "normal",
+      "lane": "carrier",
+      "label": "Assign standard route",
+      "type": "action"
+    },
+    {
+      "id": "divert",
+      "lane": "dispatch",
+      "label": "Open diversion case",
+      "type": "fork"
+    },
+    {
+      "id": "accept",
+      "lane": "yard",
+      "label": "Confirm slot",
+      "type": "action"
+    },
+    {
+      "id": "escort",
+      "lane": "carrier",
+      "label": "Plan diversion escort",
+      "type": "action"
+    },
+    {
+      "id": "duty",
+      "lane": "customs",
+      "label": "Determine duties",
+      "type": "action"
+    },
+    {
+      "id": "scan",
+      "lane": "customs",
+      "label": "Scan container",
+      "type": "action"
+    },
+    {
+      "id": "move",
+      "lane": "yard",
+      "label": "Move container",
+      "type": "decision"
+    },
+    {
+      "id": "notice",
+      "lane": "carrier",
+      "label": "Send clearance notice",
+      "type": "action"
+    },
+    {
+      "id": "hold",
+      "lane": "yard",
+      "label": "Place temporary hold",
+      "type": "action"
+    },
+    {
+      "id": "pickup",
+      "lane": "dispatch",
+      "label": "Schedule pickup",
+      "type": "join"
+    },
+    {
+      "id": "reconcile",
+      "lane": "yard",
+      "label": "Reconcile yard slot",
+      "type": "action"
+    }
+  ],
+  "edges": [
+    {
+      "id": "E1",
+      "from": "arrival",
+      "to": "manifest"
+    },
+    {
+      "id": "E2",
+      "from": "manifest",
+      "to": "normal"
+    },
+    {
+      "id": "E3",
+      "from": "manifest",
+      "to": "divert"
+    },
+    {
+      "id": "E4",
+      "from": "normal",
+      "to": "book"
+    },
+    {
+      "id": "E5",
+      "from": "divert",
+      "to": "capacity"
+    },
+    {
+      "id": "E6",
+      "from": "divert",
+      "to": "papers"
+    },
+    {
+      "id": "E7",
+      "from": "divert",
+      "to": "hazard"
+    },
+    {
+      "id": "E8",
+      "from": "book",
+      "to": "accept"
+    },
+    {
+      "id": "E9",
+      "from": "capacity",
+      "to": "escort"
+    },
+    {
+      "id": "E10",
+      "from": "capacity",
+      "to": "reject"
+    },
+    {
+      "id": "E11",
+      "from": "papers",
+      "to": "duty"
+    },
+    {
+      "id": "E12",
+      "from": "hazard",
+      "to": "scan"
+    },
+    {
+      "id": "E13",
+      "from": "accept",
+      "to": "route"
+    },
+    {
+      "id": "E14",
+      "from": "escort",
+      "to": "route"
+    },
+    {
+      "id": "E15",
+      "from": "duty",
+      "to": "permit"
+    },
+    {
+      "id": "E16",
+      "from": "scan",
+      "to": "permit"
+    },
+    {
+      "id": "E17",
+      "from": "route",
+      "to": "move"
+    },
+    {
+      "id": "E18",
+      "from": "route",
+      "to": "notice"
+    },
+    {
+      "id": "E19",
+      "from": "permit",
+      "to": "move"
+    },
+    {
+      "id": "E20",
+      "from": "permit",
+      "to": "notice"
+    },
+    {
+      "id": "E21",
+      "from": "permit",
+      "to": "hold"
+    },
+    {
+      "id": "E22",
+      "from": "reject",
+      "to": "escalate"
+    },
+    {
+      "id": "E23",
+      "from": "move",
+      "to": "release"
+    },
+    {
+      "id": "E24",
+      "from": "move",
+      "to": "hold"
+    },
+    {
+      "id": "E25",
+      "from": "move",
+      "to": "audit"
+    },
+    {
+      "id": "E26",
+      "from": "notice",
+      "to": "release"
+    },
+    {
+      "id": "E27",
+      "from": "hold",
+      "to": "escalate"
+    },
+    {
+      "id": "E28",
+      "from": "release",
+      "to": "pickup"
+    },
+    {
+      "id": "E29",
+      "from": "escalate",
+      "to": "pickup"
+    },
+    {
+      "id": "E30",
+      "from": "escalate",
+      "to": "reconcile"
+    },
+    {
+      "id": "E31",
+      "from": "audit",
+      "to": "pickup"
+    },
+    {
+      "id": "E32",
+      "from": "pickup",
+      "to": "handoff"
+    },
+    {
+      "id": "E33",
+      "from": "reconcile",
+      "to": "handoff"
+    },
+    {
+      "id": "E34",
+      "from": "hold",
+      "to": "scan",
+      "label": "Reinspect"
+    },
+    {
+      "id": "E35",
+      "from": "escalate",
+      "to": "divert",
+      "label": "Change route"
+    },
+    {
+      "id": "E36",
+      "from": "reject",
+      "to": "capacity",
+      "label": "Rescan slots"
+    }
+  ]
+}

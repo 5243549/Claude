@@ -1,0 +1,213 @@
+{
+  "diagramId": "api-demo",
+  "layoutStatus": "auto",
+  "lanes": [
+    {
+      "id": "User",
+      "x": 0,
+      "y": 0,
+      "width": 168,
+      "height": 474,
+      "order": 0
+    },
+    {
+      "id": "System",
+      "x": 168,
+      "y": 0,
+      "width": 198,
+      "height": 474,
+      "order": 1
+    }
+  ],
+  "nodes": [
+    {
+      "id": "A",
+      "laneId": "User",
+      "width": 120,
+      "height": 45,
+      "x": 24.0,
+      "y": 60.0
+    },
+    {
+      "id": "B",
+      "laneId": "System",
+      "width": 150,
+      "height": 55,
+      "x": 192.0,
+      "y": 175.0
+    },
+    {
+      "id": "C",
+      "laneId": "User",
+      "x": 34.0,
+      "y": 300.0,
+      "width": 100,
+      "height": 40
+    },
+    {
+      "id": "D",
+      "laneId": "System",
+      "x": 217.0,
+      "y": 410.0,
+      "width": 100,
+      "height": 40
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "source": "A",
+      "target": "B",
+      "sourcePort": {
+        "x": 64.0,
+        "y": 105.0
+      },
+      "targetPort": {
+        "x": 267.0,
+        "y": 175.0
+      },
+      "waypoints": [
+        {
+          "x": 64.0,
+          "y": 167.0
+        },
+        {
+          "x": 267.0,
+          "y": 167.0
+        }
+      ],
+      "isBackEdge": false
+    },
+    {
+      "id": "e2",
+      "source": "B",
+      "target": "C",
+      "sourcePort": {
+        "x": 267.0,
+        "y": 230.0
+      },
+      "targetPort": {
+        "x": 84.0,
+        "y": 300.0
+      },
+      "waypoints": [
+        {
+          "x": 267.0,
+          "y": 292.0
+        },
+        {
+          "x": 84.0,
+          "y": 292.0
+        }
+      ],
+      "isBackEdge": false
+    },
+    {
+      "id": "e3",
+      "source": "C",
+      "target": "D",
+      "sourcePort": {
+        "x": 84.0,
+        "y": 340.0
+      },
+      "targetPort": {
+        "x": 250.33333333333331,
+        "y": 410.0
+      },
+      "waypoints": [
+        {
+          "x": 84.0,
+          "y": 402.0
+        },
+        {
+          "x": 250.33333333333331,
+          "y": 402.0
+        }
+      ],
+      "isBackEdge": false
+    },
+    {
+      "id": "e4",
+      "source": "A",
+      "target": "D",
+      "sourcePort": {
+        "x": 104.0,
+        "y": 105.0
+      },
+      "targetPort": {
+        "x": 283.66666666666663,
+        "y": 410.0
+      },
+      "waypoints": [
+        {
+          "x": 104.0,
+          "y": 140.0
+        },
+        {
+          "x": 350.0,
+          "y": 140.0
+        },
+        {
+          "x": 350.0,
+          "y": 265.0
+        },
+        {
+          "x": 283.66666666666663,
+          "y": 265.0
+        }
+      ],
+      "isBackEdge": false
+    },
+    {
+      "id": "e5",
+      "source": "D",
+      "target": "B",
+      "sourcePort": {
+        "x": 317.0,
+        "y": 430.0
+      },
+      "targetPort": {
+        "x": 342.0,
+        "y": 202.5
+      },
+      "waypoints": [
+        {
+          "x": 366.0,
+          "y": 430.0
+        },
+        {
+          "x": 366.0,
+          "y": 202.5
+        }
+      ],
+      "isBackEdge": true
+    }
+  ],
+  "layoutMetrics": {
+    "node_overlaps": 0,
+    "node_penetrations": 0,
+    "crossings": 1,
+    "contacts": 0,
+    "shared_length": 0,
+    "total_length": 1680.1666666666667,
+    "bends": 12
+  },
+  "layoutInfo": {
+    "apiVersion": "0.1",
+    "algorithm": "swimlane-layered-dummy",
+    "mode": "balanced",
+    "canvas": {
+      "width": 386,
+      "height": 494
+    },
+    "candidateInfo": {
+      "long_edges": 1,
+      "dummy_nodes": 2,
+      "balanced_tried": 8,
+      "balanced_valid": 8,
+      "dummy_tried": 2,
+      "dummy_valid": 2,
+      "selected": "balanced fallback"
+    }
+  }
+}

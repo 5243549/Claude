@@ -3,86 +3,143 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Activity Diagram Editor</title>
+  <title>Activity Diagram Studio — 智慧排版與互動式編輯系統</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <header class="toolbar" role="toolbar" aria-label="Diagram tools">
+  <header class="toolbar" role="toolbar" aria-label="Activity Diagram Studio Toolbar">
+    <div class="group brand-group">
+      <span class="brand-badge">AD</span>
+      <span class="brand-title">Activity Studio</span>
+    </div>
+
     <div class="group">
-      <span class="brand">Activity Layout</span>
       <label class="field">範例
-        <select id="sample-select" title="載入範例（會執行自動排版）"></select>
+        <select id="sample-select" title="載入內建範例（無座標邏輯資料 → 執行智慧初始排版）"></select>
       </label>
-      <button data-action="random" title="產生隨機圖（30 節點 / 40 連線 / 4 泳道）">隨機圖</button>
+      <button data-action="random" title="產生題目情境隨機測試圖（30 節點 / 40 連線 / 4 泳道）">隨機圖 30N</button>
     </div>
+
     <div class="group">
-      <button data-action="auto-layout" class="primary" title="重新執行智慧初始排版">自動排版</button>
-      <label class="check" title="自動排版時一併搜尋最佳泳道順序"><input type="checkbox" id="opt-lanes" checked> 最佳化泳道順序</label>
+      <button data-action="auto-layout" class="accent-outline" title="重新執行智慧初始排版（Smart Initial Placement）">自動排版</button>
+      <label class="field" title="排版搜尋強度：快速（大型圖即時預覽）／平衡（預設）／品質（更多泳道候選與交叉重繞）">
+        <select id="opt-mode">
+          <option value="fast">快速</option>
+          <option value="balanced" selected>平衡</option>
+          <option value="quality">品質</option>
+        </select>
+      </label>
+      <label class="check" title="自動排版時同步搜尋最佳泳道順序"><input type="checkbox" id="opt-lanes" checked> 最佳化泳道</label>
+      <label class="check" title="切換 UML 標準節點圖形或統一簡潔矩形節點"><input type="checkbox" id="opt-uml" checked> UML 圖形</label>
     </div>
+
     <div class="group">
-      <button data-action="mode-add-node" data-mode="addNode" title="點擊泳道放置新節點（或在泳道空白處雙擊）">＋ 節點</button>
-      <button data-action="mode-connect" data-mode="connect" title="依序點擊起點與終點節點（或從節點下方的圓點拖曳）">＋ 連線</button>
+      <button data-action="mode-select" data-mode="select" class="active" title="選取與拖曳 (V / Esc)">選取</button>
+      <button data-action="mode-add-node" data-mode="addNode" title="點擊泳道放置新節點，或在泳道空白處雙擊 (N)">＋ 節點</button>
+      <button data-action="mode-connect" data-mode="connect" title="依序點擊起點與終點節點，或從節點下方圓點拖拉 (E)">＋ 連線</button>
       <button data-action="add-lane" title="新增泳道">＋ 泳道</button>
-      <button data-action="delete" title="刪除選取項目 (Delete)">刪除</button>
+      <button data-action="delete" class="danger-text" title="刪除選取項目 (Delete)">刪除</button>
     </div>
+
     <div class="group">
-      <button data-action="undo" title="復原 (Ctrl+Z)">復原</button>
-      <button data-action="redo" title="重做 (Ctrl+Y)">重做</button>
+      <button data-action="undo" title="復原 (Ctrl+Z)" disabled>復原</button>
+      <button data-action="redo" title="重做 (Ctrl+Y)" disabled>重做</button>
     </div>
+
     <div class="group">
-      <button data-action="save" class="primary" title="儲存 (Ctrl+S)">儲存</button>
-      <button data-action="open" title="開啟已儲存的圖">開啟</button>
-      <button data-action="import" title="匯入 JSON（有座標則還原，無座標則自動排版）">匯入</button>
-      <button data-action="export-json" title="下載 JSON">匯出 JSON</button>
-      <button data-action="export-svg" title="下載 SVG 圖片">匯出 SVG</button>
-    </div>
-    <div class="group">
-      <button data-action="fit" title="符合視窗">符合視窗</button>
-      <span id="zoom-label" class="muted">100%</span>
+      <button data-action="save" class="primary" title="儲存目前完整排版 (Ctrl+S)">儲存</button>
+      <button data-action="open" title="開啟已儲存的圖（完全還原排版，不重跑自動排版）">開啟</button>
+      <button data-action="import" title="從電腦匯入 JSON 檔案（有座標則還原，無座標則自動排版）">匯入檔</button>
+      <button data-action="paste-json" title="直接貼上其他組或範例的 JSON 文字">貼上 JSON</button>
+      <button data-action="export-json" title="匯出完整排版 JSON 檔">匯出 JSON</button>
+      <button data-action="export-svg" title="匯出向量 SVG 圖檔">匯出 SVG</button>
     </div>
   </header>
 
-  <main>
+  <main class="workspace">
     <div id="canvas-wrap">
       <svg id="canvas" xmlns="http://www.w3.org/2000/svg" tabindex="0" aria-label="Activity diagram canvas"></svg>
       <div id="mode-hint" hidden></div>
+      <div class="zoom-bar">
+        <button id="btn-zoom-out" title="縮小">−</button>
+        <span id="zoom-label">100%</span>
+        <button id="btn-zoom-in" title="放大">＋</button>
+        <button id="btn-fit" title="自動縮放至符合視窗">符合視窗</button>
+      </div>
       <div id="toast" role="status" aria-live="polite"></div>
     </div>
+
     <aside id="sidebar">
-      <section>
-        <h2>文件</h2>
-        <div class="row"><label for="doc-name">名稱</label><input id="doc-name" type="text" spellcheck="false"></div>
+      <section class="panel">
+        <div class="panel-head">
+          <h2>文件狀態</h2>
+          <span id="status-pill" class="status-pill auto">自動排版</span>
+        </div>
+        <div class="row">
+          <label for="doc-name">名稱</label>
+          <input id="doc-name" type="text" spellcheck="false">
+        </div>
         <div id="doc-status" class="muted small"></div>
       </section>
-      <section id="props"></section>
-      <section>
-        <h2>排版品質指標</h2>
-        <table id="metrics" class="metrics"></table>
-        <div id="layout-info" class="muted small"></div>
+
+      <section class="panel" id="props"></section>
+
+      <section class="panel">
+        <h2>泳道順序（Swimlanes）</h2>
+        <ol id="lane-order-list" class="lane-order-list"></ol>
       </section>
-      <section class="help">
-        <h2>操作說明</h2>
+
+      <section class="panel">
+        <h2>排版品質診斷</h2>
+        <table id="metrics" class="metrics"></table>
+        <div id="layout-info" class="layout-info muted small"></div>
+      </section>
+
+      <section class="panel help">
+        <h2>操作提示</h2>
         <ul>
-          <li>拖曳<b>節點</b>移動；拖到其他泳道即改變所屬泳道</li>
-          <li>拖曳<b>泳道標題</b>改變泳道順序，或用 ◀ ▶</li>
-          <li>拖曳泳道<b>右邊界</b>調整寬度</li>
-          <li>點選<b>連線</b>後拖曳方形把手，可上下 / 左右移動該段路徑</li>
-          <li>從節點下方的<b>圓點</b>拖到另一節點即新增連線</li>
-          <li>在泳道空白處<b>雙擊</b>新增節點；雙擊節點編輯文字</li>
-          <li>拖曳空白處平移，滾輪縮放</li>
-          <li>Ctrl+S 儲存、Ctrl+Z 復原、Delete 刪除</li>
+          <li><b>拖曳節點</b>：跨泳道自動變更歸屬；自動磁吸對齊相連節點（按住 <code>Shift</code> 暫停磁吸）</li>
+          <li><b>調整泳道</b>：拖曳標題或點 <code>◀</code> <code>▶</code> 換順序；拖曳泳道右邊線調寬度</li>
+          <li><b>調整箭頭</b>：點選連線後拖曳<b>方形把手</b>平移線段；雙擊<b>圓形轉折點</b>移除多餘彎折</li>
+          <li><b>快速新增</b>：雙擊泳道空白處新增節點；從節點下方<b>圓點</b>拖曳至另一節點新增連線</li>
+          <li><b>快捷鍵</b>：<code>Ctrl+S</code> 儲存、<code>Ctrl+Z/Y</code> 復原重做、<code>方向鍵</code> 微調、<code>Delete</code> 刪除</li>
         </ul>
       </section>
     </aside>
   </main>
 
+  <!-- 開啟已儲存檔案對話框 -->
   <dialog id="open-dialog">
     <form method="dialog">
-      <h2>開啟已儲存的圖</h2>
+      <div class="dlg-head">
+        <h3>開啟已儲存的活動圖</h3>
+        <button value="cancel" class="icon-btn" aria-label="關閉">&times;</button>
+      </div>
+      <p class="muted small">開啟已儲存的圖將<b>100% 還原上次儲存的節點座標、泳道順序與箭頭控制點</b>，不會重新執行自動排版。</p>
       <ul id="saved-list"></ul>
-      <div class="dialog-actions"><button value="cancel">關閉</button></div>
+      <div class="dialog-actions">
+        <button value="cancel">關閉</button>
+      </div>
     </form>
   </dialog>
+
+  <!-- 貼上 JSON 對話框 -->
+  <dialog id="paste-dialog">
+    <form method="dialog" id="paste-form">
+      <div class="dlg-head">
+        <h3>貼上 JSON 資料（支援邏輯圖或已存檔排版）</h3>
+        <button type="button" id="btn-close-paste" class="icon-btn" aria-label="關閉">&times;</button>
+      </div>
+      <p class="muted small">支援作業範例格式（<code>lanes/nodes/edges/waypoints</code>）、<code>swimlanes/source/target/points</code> 及其他組格式。無座標時自動智慧排版；已有座標時直接無損還原。</p>
+      <textarea id="paste-textarea" rows="13" spellcheck="false"></textarea>
+      <div class="dialog-actions">
+        <button type="button" id="btn-fill-spec-demo">帶入作業說明書範例</button>
+        <button type="button" id="btn-cancel-paste">取消</button>
+        <button type="button" id="btn-confirm-paste" class="primary">載入圖形</button>
+      </div>
+    </form>
+  </dialog>
+
   <input type="file" id="file-input" accept=".json,application/json" hidden>
 
   <script src="js/layout-engine.js"></script>

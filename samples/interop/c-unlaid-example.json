@@ -1,0 +1,61 @@
+{
+  "diagramId": "api-demo",
+  "layoutStatus": "unlaid",
+  "lanes": [
+    {
+      "id": "User"
+    },
+    {
+      "id": "System"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "A",
+      "laneId": "User",
+      "width": 120,
+      "height": 45
+    },
+    {
+      "id": "B",
+      "laneId": "System",
+      "width": 150,
+      "height": 55
+    },
+    {
+      "id": "C",
+      "laneId": "User"
+    },
+    {
+      "id": "D",
+      "laneId": "System"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "source": "A",
+      "target": "B"
+    },
+    {
+      "id": "e2",
+      "source": "B",
+      "target": "C"
+    },
+    {
+      "id": "e3",
+      "source": "C",
+      "target": "D"
+    },
+    {
+      "id": "e4",
+      "source": "A",
+      "target": "D"
+    },
+    {
+      "id": "e5",
+      "source": "D",
+      "target": "B"
+    }
+  ]
+}

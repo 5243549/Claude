@@ -1,0 +1,728 @@
+{
+  "name": "b-emergency-coordination",
+  "title": "11. 區域緊急應變協調 Emergency Coordination（B 壓力測試 · 46 節點 / 81 連線 / 8 泳道）",
+  "lanes": [
+    {
+      "id": "control",
+      "name": "Control center"
+    },
+    {
+      "id": "relief",
+      "name": "Relief"
+    },
+    {
+      "id": "medic",
+      "name": "Medical"
+    },
+    {
+      "id": "public",
+      "name": "Public information"
+    },
+    {
+      "id": "fire",
+      "name": "Fire and rescue"
+    },
+    {
+      "id": "logistics",
+      "name": "Logistics"
+    },
+    {
+      "id": "police",
+      "name": "Police"
+    },
+    {
+      "id": "utilities",
+      "name": "Utilities"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "reportOut",
+      "lane": "public",
+      "label": "Publish situation report",
+      "type": "action"
+    },
+    {
+      "id": "patients",
+      "lane": "medic",
+      "label": "Archive medical records",
+      "type": "action"
+    },
+    {
+      "id": "archive",
+      "lane": "relief",
+      "label": "Archive relief records",
+      "type": "action"
+    },
+    {
+      "id": "finish",
+      "lane": "control",
+      "label": "Approve all-clear",
+      "type": "join"
+    },
+    {
+      "id": "followup",
+      "lane": "medic",
+      "label": "Plan medical follow-up",
+      "type": "action"
+    },
+    {
+      "id": "standdown",
+      "lane": "fire",
+      "label": "Stand down rescue",
+      "type": "action"
+    },
+    {
+      "id": "resume",
+      "lane": "utilities",
+      "label": "Restore utility service",
+      "type": "action"
+    },
+    {
+      "id": "recover",
+      "lane": "control",
+      "label": "Authorize recovery",
+      "type": "decision"
+    },
+    {
+      "id": "register",
+      "lane": "relief",
+      "label": "Register evacuees",
+      "type": "action"
+    },
+    {
+      "id": "broadcast",
+      "lane": "public",
+      "label": "Issue public alert",
+      "type": "action"
+    },
+    {
+      "id": "repair",
+      "lane": "utilities",
+      "label": "Plan repair",
+      "type": "action"
+    },
+    {
+      "id": "supply",
+      "lane": "logistics",
+      "label": "Confirm delivery",
+      "type": "action"
+    },
+    {
+      "id": "transfer",
+      "lane": "medic",
+      "label": "Transfer patients",
+      "type": "action"
+    },
+    {
+      "id": "access",
+      "lane": "police",
+      "label": "Verify access routes",
+      "type": "action"
+    },
+    {
+      "id": "hazard",
+      "lane": "fire",
+      "label": "Verify containment",
+      "type": "action"
+    },
+    {
+      "id": "draft",
+      "lane": "public",
+      "label": "Draft public alert",
+      "type": "action"
+    },
+    {
+      "id": "outages",
+      "lane": "utilities",
+      "label": "Map utility outages",
+      "type": "action"
+    },
+    {
+      "id": "stock",
+      "lane": "logistics",
+      "label": "Check supply levels",
+      "type": "action"
+    },
+    {
+      "id": "triage",
+      "lane": "medic",
+      "label": "Triage casualties",
+      "type": "action"
+    },
+    {
+      "id": "secure",
+      "lane": "police",
+      "label": "Secure perimeter",
+      "type": "action"
+    },
+    {
+      "id": "scene",
+      "lane": "fire",
+      "label": "Assess fire scene",
+      "type": "action"
+    },
+    {
+      "id": "radio",
+      "lane": "police",
+      "label": "Check radio standby",
+      "type": "initial"
+    },
+    {
+      "id": "size",
+      "lane": "control",
+      "label": "Classify incident",
+      "type": "decision"
+    },
+    {
+      "id": "alarm",
+      "lane": "control",
+      "label": "Receive alarm",
+      "type": "initial"
+    },
+    {
+      "id": "mobilize",
+      "lane": "control",
+      "label": "Mobilize teams",
+      "type": "fork"
+    },
+    {
+      "id": "local",
+      "lane": "fire",
+      "label": "Open local response",
+      "type": "action"
+    },
+    {
+      "id": "radioLog",
+      "lane": "police",
+      "label": "Log radio readiness",
+      "type": "final"
+    },
+    {
+      "id": "contain",
+      "lane": "fire",
+      "label": "Contain hazard",
+      "type": "action"
+    },
+    {
+      "id": "divert",
+      "lane": "police",
+      "label": "Divert traffic",
+      "type": "action"
+    },
+    {
+      "id": "treat",
+      "lane": "medic",
+      "label": "Stabilize casualties",
+      "type": "action"
+    },
+    {
+      "id": "ship",
+      "lane": "logistics",
+      "label": "Dispatch supplies",
+      "type": "action"
+    },
+    {
+      "id": "isolate",
+      "lane": "utilities",
+      "label": "Isolate utilities",
+      "type": "action"
+    },
+    {
+      "id": "shelter",
+      "lane": "relief",
+      "label": "Open relief shelter",
+      "type": "action"
+    },
+    {
+      "id": "status",
+      "lane": "control",
+      "label": "Combine field status",
+      "type": "join"
+    },
+    {
+      "id": "relocate",
+      "lane": "relief",
+      "label": "Relocate evacuees",
+      "type": "action"
+    },
+    {
+      "id": "care",
+      "lane": "medic",
+      "label": "Confirm patient care",
+      "type": "action"
+    },
+    {
+      "id": "spares",
+      "lane": "logistics",
+      "label": "Dispatch repair kit",
+      "type": "action"
+    },
+    {
+      "id": "report",
+      "lane": "public",
+      "label": "Prepare situation report",
+      "type": "action"
+    },
+    {
+      "id": "roads",
+      "lane": "police",
+      "label": "Reopen roads",
+      "type": "action"
+    },
+    {
+      "id": "release",
+      "lane": "relief",
+      "label": "Release relief staff",
+      "type": "action"
+    },
+    {
+      "id": "confirm",
+      "lane": "utilities",
+      "label": "Confirm utility repairs",
+      "type": "action"
+    },
+    {
+      "id": "reclaim",
+      "lane": "logistics",
+      "label": "Recover unused kits",
+      "type": "action"
+    },
+    {
+      "id": "allclear",
+      "lane": "public",
+      "label": "Prepare all-clear",
+      "type": "action"
+    },
+    {
+      "id": "publicEnd",
+      "lane": "public",
+      "label": "Issue all-clear",
+      "type": "final"
+    },
+    {
+      "id": "close",
+      "lane": "control",
+      "label": "Close incident log",
+      "type": "final"
+    },
+    {
+      "id": "inventory",
+      "lane": "logistics",
+      "label": "Update inventory",
+      "type": "final"
+    }
+  ],
+  "edges": [
+    {
+      "id": "E1",
+      "from": "alarm",
+      "to": "size"
+    },
+    {
+      "id": "E2",
+      "from": "size",
+      "to": "mobilize"
+    },
+    {
+      "id": "E3",
+      "from": "size",
+      "to": "local"
+    },
+    {
+      "id": "E4",
+      "from": "radio",
+      "to": "radioLog"
+    },
+    {
+      "id": "E5",
+      "from": "mobilize",
+      "to": "scene"
+    },
+    {
+      "id": "E6",
+      "from": "mobilize",
+      "to": "secure"
+    },
+    {
+      "id": "E7",
+      "from": "mobilize",
+      "to": "triage"
+    },
+    {
+      "id": "E8",
+      "from": "mobilize",
+      "to": "stock"
+    },
+    {
+      "id": "E9",
+      "from": "mobilize",
+      "to": "outages"
+    },
+    {
+      "id": "E10",
+      "from": "mobilize",
+      "to": "draft"
+    },
+    {
+      "id": "E11",
+      "from": "mobilize",
+      "to": "shelter"
+    },
+    {
+      "id": "E12",
+      "from": "local",
+      "to": "scene"
+    },
+    {
+      "id": "E13",
+      "from": "local",
+      "to": "contain"
+    },
+    {
+      "id": "E14",
+      "from": "scene",
+      "to": "contain"
+    },
+    {
+      "id": "E15",
+      "from": "scene",
+      "to": "divert"
+    },
+    {
+      "id": "E16",
+      "from": "secure",
+      "to": "divert"
+    },
+    {
+      "id": "E17",
+      "from": "secure",
+      "to": "shelter"
+    },
+    {
+      "id": "E18",
+      "from": "triage",
+      "to": "treat"
+    },
+    {
+      "id": "E19",
+      "from": "triage",
+      "to": "ship"
+    },
+    {
+      "id": "E20",
+      "from": "stock",
+      "to": "ship"
+    },
+    {
+      "id": "E21",
+      "from": "stock",
+      "to": "shelter"
+    },
+    {
+      "id": "E22",
+      "from": "outages",
+      "to": "isolate"
+    },
+    {
+      "id": "E23",
+      "from": "outages",
+      "to": "contain"
+    },
+    {
+      "id": "E24",
+      "from": "draft",
+      "to": "broadcast"
+    },
+    {
+      "id": "E25",
+      "from": "contain",
+      "to": "hazard"
+    },
+    {
+      "id": "E26",
+      "from": "contain",
+      "to": "access"
+    },
+    {
+      "id": "E27",
+      "from": "divert",
+      "to": "access"
+    },
+    {
+      "id": "E28",
+      "from": "divert",
+      "to": "transfer"
+    },
+    {
+      "id": "E29",
+      "from": "treat",
+      "to": "transfer"
+    },
+    {
+      "id": "E30",
+      "from": "treat",
+      "to": "supply"
+    },
+    {
+      "id": "E31",
+      "from": "ship",
+      "to": "supply"
+    },
+    {
+      "id": "E32",
+      "from": "ship",
+      "to": "transfer"
+    },
+    {
+      "id": "E33",
+      "from": "isolate",
+      "to": "repair"
+    },
+    {
+      "id": "E34",
+      "from": "isolate",
+      "to": "hazard"
+    },
+    {
+      "id": "E35",
+      "from": "shelter",
+      "to": "register"
+    },
+    {
+      "id": "E36",
+      "from": "shelter",
+      "to": "broadcast"
+    },
+    {
+      "id": "E37",
+      "from": "hazard",
+      "to": "status"
+    },
+    {
+      "id": "E38",
+      "from": "hazard",
+      "to": "report"
+    },
+    {
+      "id": "E39",
+      "from": "access",
+      "to": "status"
+    },
+    {
+      "id": "E40",
+      "from": "access",
+      "to": "relocate"
+    },
+    {
+      "id": "E41",
+      "from": "transfer",
+      "to": "status"
+    },
+    {
+      "id": "E42",
+      "from": "transfer",
+      "to": "care"
+    },
+    {
+      "id": "E43",
+      "from": "supply",
+      "to": "status"
+    },
+    {
+      "id": "E44",
+      "from": "supply",
+      "to": "spares"
+    },
+    {
+      "id": "E45",
+      "from": "repair",
+      "to": "resume"
+    },
+    {
+      "id": "E46",
+      "from": "repair",
+      "to": "spares"
+    },
+    {
+      "id": "E47",
+      "from": "broadcast",
+      "to": "report"
+    },
+    {
+      "id": "E48",
+      "from": "register",
+      "to": "relocate"
+    },
+    {
+      "id": "E49",
+      "from": "register",
+      "to": "status"
+    },
+    {
+      "id": "E50",
+      "from": "status",
+      "to": "recover"
+    },
+    {
+      "id": "E51",
+      "from": "relocate",
+      "to": "release"
+    },
+    {
+      "id": "E52",
+      "from": "relocate",
+      "to": "report"
+    },
+    {
+      "id": "E53",
+      "from": "care",
+      "to": "followup"
+    },
+    {
+      "id": "E54",
+      "from": "care",
+      "to": "report"
+    },
+    {
+      "id": "E55",
+      "from": "spares",
+      "to": "resume"
+    },
+    {
+      "id": "E56",
+      "from": "report",
+      "to": "reportOut"
+    },
+    {
+      "id": "E57",
+      "from": "report",
+      "to": "allclear"
+    },
+    {
+      "id": "E58",
+      "from": "recover",
+      "to": "standdown"
+    },
+    {
+      "id": "E59",
+      "from": "recover",
+      "to": "roads"
+    },
+    {
+      "id": "E60",
+      "from": "recover",
+      "to": "allclear"
+    },
+    {
+      "id": "E61",
+      "from": "resume",
+      "to": "confirm"
+    },
+    {
+      "id": "E62",
+      "from": "standdown",
+      "to": "reclaim"
+    },
+    {
+      "id": "E63",
+      "from": "standdown",
+      "to": "roads"
+    },
+    {
+      "id": "E64",
+      "from": "followup",
+      "to": "patients"
+    },
+    {
+      "id": "E65",
+      "from": "roads",
+      "to": "finish"
+    },
+    {
+      "id": "E66",
+      "from": "release",
+      "to": "archive"
+    },
+    {
+      "id": "E67",
+      "from": "release",
+      "to": "finish"
+    },
+    {
+      "id": "E68",
+      "from": "confirm",
+      "to": "finish"
+    },
+    {
+      "id": "E69",
+      "from": "reclaim",
+      "to": "inventory"
+    },
+    {
+      "id": "E70",
+      "from": "reclaim",
+      "to": "finish"
+    },
+    {
+      "id": "E71",
+      "from": "allclear",
+      "to": "finish"
+    },
+    {
+      "id": "E72",
+      "from": "finish",
+      "to": "publicEnd"
+    },
+    {
+      "id": "E73",
+      "from": "finish",
+      "to": "close"
+    },
+    {
+      "id": "E74",
+      "from": "archive",
+      "to": "close"
+    },
+    {
+      "id": "E75",
+      "from": "patients",
+      "to": "close"
+    },
+    {
+      "id": "E76",
+      "from": "reportOut",
+      "to": "publicEnd"
+    },
+    {
+      "id": "E77",
+      "from": "hazard",
+      "to": "contain",
+      "label": "Contain again"
+    },
+    {
+      "id": "E78",
+      "from": "transfer",
+      "to": "triage",
+      "label": "Re-triage"
+    },
+    {
+      "id": "E79",
+      "from": "confirm",
+      "to": "isolate",
+      "label": "Isolate again"
+    },
+    {
+      "id": "E80",
+      "from": "report",
+      "to": "report",
+      "label": "Repeat review"
+    },
+    {
+      "id": "E81",
+      "from": "recover",
+      "to": "mobilize",
+      "label": "Escalate response"
+    }
+  ]
+}

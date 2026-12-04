@@ -1,0 +1,254 @@
+{
+  "name": "b-lab-sample",
+  "title": "7. 實驗室檢體分流 Lab Sample Triage（B 壓力測試 · 18 節點 / 24 連線 / 3 泳道）",
+  "lanes": [
+    {
+      "id": "collection",
+      "name": "Collection"
+    },
+    {
+      "id": "review",
+      "name": "Clinical review"
+    },
+    {
+      "id": "lab",
+      "name": "Laboratory"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "notify",
+      "lane": "collection",
+      "label": "Notify collection",
+      "type": "final"
+    },
+    {
+      "id": "approve",
+      "lane": "review",
+      "label": "Approve result",
+      "type": "action"
+    },
+    {
+      "id": "escalate",
+      "lane": "review",
+      "label": "Escalate exception",
+      "type": "action"
+    },
+    {
+      "id": "confirm",
+      "lane": "collection",
+      "label": "Confirm sample lineage",
+      "type": "action"
+    },
+    {
+      "id": "combine",
+      "lane": "lab",
+      "label": "Combine findings",
+      "type": "join"
+    },
+    {
+      "id": "risks",
+      "lane": "review",
+      "label": "Review patient risks",
+      "type": "action"
+    },
+    {
+      "id": "culture",
+      "lane": "lab",
+      "label": "Culture assay",
+      "type": "action"
+    },
+    {
+      "id": "chem",
+      "lane": "lab",
+      "label": "Chemical assay",
+      "type": "action"
+    },
+    {
+      "id": "identify",
+      "lane": "collection",
+      "label": "Check sample ID",
+      "type": "decision"
+    },
+    {
+      "id": "collect",
+      "lane": "collection",
+      "label": "Collect sample",
+      "type": "initial"
+    },
+    {
+      "id": "prepare",
+      "lane": "lab",
+      "label": "Split sample",
+      "type": "fork"
+    },
+    {
+      "id": "flag",
+      "lane": "collection",
+      "label": "Flag collection issue",
+      "type": "action"
+    },
+    {
+      "id": "cCheck",
+      "lane": "lab",
+      "label": "Check chemistry",
+      "type": "action"
+    },
+    {
+      "id": "bCheck",
+      "lane": "lab",
+      "label": "Check culture",
+      "type": "action"
+    },
+    {
+      "id": "riskNote",
+      "lane": "review",
+      "label": "Record risk note",
+      "type": "action"
+    },
+    {
+      "id": "assess",
+      "lane": "review",
+      "label": "Assess findings",
+      "type": "decision"
+    },
+    {
+      "id": "trace",
+      "lane": "lab",
+      "label": "Log quality record",
+      "type": "action"
+    },
+    {
+      "id": "finalize",
+      "lane": "review",
+      "label": "Publish result",
+      "type": "merge"
+    }
+  ],
+  "edges": [
+    {
+      "id": "E1",
+      "from": "collect",
+      "to": "identify"
+    },
+    {
+      "id": "E2",
+      "from": "identify",
+      "to": "prepare",
+      "label": "Accepted"
+    },
+    {
+      "id": "E3",
+      "from": "identify",
+      "to": "flag",
+      "label": "Mismatch"
+    },
+    {
+      "id": "E4",
+      "from": "prepare",
+      "to": "chem"
+    },
+    {
+      "id": "E5",
+      "from": "prepare",
+      "to": "culture"
+    },
+    {
+      "id": "E6",
+      "from": "prepare",
+      "to": "risks"
+    },
+    {
+      "id": "E7",
+      "from": "flag",
+      "to": "confirm"
+    },
+    {
+      "id": "E8",
+      "from": "chem",
+      "to": "cCheck"
+    },
+    {
+      "id": "E9",
+      "from": "culture",
+      "to": "bCheck"
+    },
+    {
+      "id": "E10",
+      "from": "risks",
+      "to": "riskNote"
+    },
+    {
+      "id": "E11",
+      "from": "cCheck",
+      "to": "combine"
+    },
+    {
+      "id": "E12",
+      "from": "cCheck",
+      "to": "trace"
+    },
+    {
+      "id": "E13",
+      "from": "bCheck",
+      "to": "combine"
+    },
+    {
+      "id": "E14",
+      "from": "riskNote",
+      "to": "assess"
+    },
+    {
+      "id": "E15",
+      "from": "combine",
+      "to": "assess"
+    },
+    {
+      "id": "E16",
+      "from": "confirm",
+      "to": "assess"
+    },
+    {
+      "id": "E17",
+      "from": "assess",
+      "to": "escalate"
+    },
+    {
+      "id": "E18",
+      "from": "assess",
+      "to": "approve"
+    },
+    {
+      "id": "E19",
+      "from": "trace",
+      "to": "finalize"
+    },
+    {
+      "id": "E20",
+      "from": "escalate",
+      "to": "finalize"
+    },
+    {
+      "id": "E21",
+      "from": "approve",
+      "to": "finalize"
+    },
+    {
+      "id": "E22",
+      "from": "finalize",
+      "to": "notify"
+    },
+    {
+      "id": "E23",
+      "from": "confirm",
+      "to": "collect",
+      "label": "Recollect"
+    },
+    {
+      "id": "E24",
+      "from": "assess",
+      "to": "culture",
+      "label": "Repeat culture"
+    }
+  ]
+}

@@ -1,279 +1,59 @@
 {
   "name": "loan-application",
-  "title": "貸款申請 Loan Application（含迴圈）",
+  "title": "貸款申請審核 Loan Application",
   "lanes": [
-    {
-      "id": "manager",
-      "name": "Branch Manager"
-    },
-    {
-      "id": "applicant",
-      "name": "Applicant"
-    },
-    {
-      "id": "credit",
-      "name": "Credit Dept."
-    },
-    {
-      "id": "clerk",
-      "name": "Bank Clerk"
-    }
+    { "id": "manager", "name": "Branch Manager" },
+    { "id": "applicant", "name": "Applicant" },
+    { "id": "credit", "name": "Credit Dept." },
+    { "id": "clerk", "name": "Bank Clerk" }
   ],
   "nodes": [
-    {
-      "id": "s",
-      "lane": "applicant",
-      "label": "",
-      "type": "initial"
-    },
-    {
-      "id": "fill",
-      "lane": "applicant",
-      "label": "填寫申請表",
-      "type": "action"
-    },
-    {
-      "id": "submit",
-      "lane": "applicant",
-      "label": "提交文件",
-      "type": "action"
-    },
-    {
-      "id": "recv",
-      "lane": "clerk",
-      "label": "受理申請",
-      "type": "action"
-    },
-    {
-      "id": "docs",
-      "lane": "clerk",
-      "label": "文件齊全?",
-      "type": "decision"
-    },
-    {
-      "id": "ask",
-      "lane": "clerk",
-      "label": "通知補件",
-      "type": "action"
-    },
-    {
-      "id": "supply",
-      "lane": "applicant",
-      "label": "補交文件",
-      "type": "action"
-    },
-    {
-      "id": "enter",
-      "lane": "clerk",
-      "label": "建檔",
-      "type": "action"
-    },
-    {
-      "id": "score",
-      "lane": "credit",
-      "label": "信用評分",
-      "type": "action"
-    },
-    {
-      "id": "risk",
-      "lane": "credit",
-      "label": "風險等級?",
-      "type": "decision"
-    },
-    {
-      "id": "collateral",
-      "lane": "credit",
-      "label": "評估擔保品",
-      "type": "action"
-    },
-    {
-      "id": "review",
-      "lane": "manager",
-      "label": "主管審核",
-      "type": "action"
-    },
-    {
-      "id": "approve",
-      "lane": "manager",
-      "label": "核准?",
-      "type": "decision"
-    },
-    {
-      "id": "reject",
-      "lane": "clerk",
-      "label": "寄送婉拒通知",
-      "type": "action"
-    },
-    {
-      "id": "contract",
-      "lane": "clerk",
-      "label": "準備合約",
-      "type": "action"
-    },
-    {
-      "id": "sign",
-      "lane": "applicant",
-      "label": "簽署合約",
-      "type": "action"
-    },
-    {
-      "id": "disburse",
-      "lane": "clerk",
-      "label": "撥款",
-      "type": "action"
-    },
-    {
-      "id": "getmoney",
-      "lane": "applicant",
-      "label": "收到款項",
-      "type": "action"
-    },
-    {
-      "id": "merge",
-      "lane": "clerk",
-      "label": "",
-      "type": "merge"
-    },
-    {
-      "id": "archive",
-      "lane": "clerk",
-      "label": "歸檔",
-      "type": "action"
-    },
-    {
-      "id": "e",
-      "lane": "clerk",
-      "label": "",
-      "type": "final"
-    }
+    { "id": "s", "lane": "applicant", "label": "", "type": "initial" },
+    { "id": "fill", "lane": "applicant", "label": "填寫申請表" },
+    { "id": "submit", "lane": "applicant", "label": "提交文件" },
+    { "id": "recv", "lane": "clerk", "label": "受理申請" },
+    { "id": "docs", "lane": "clerk", "label": "文件齊全?", "type": "decision" },
+    { "id": "ask", "lane": "clerk", "label": "通知補件" },
+    { "id": "supply", "lane": "applicant", "label": "補交文件" },
+    { "id": "enter", "lane": "clerk", "label": "建檔" },
+    { "id": "score", "lane": "credit", "label": "信用評分" },
+    { "id": "risk", "lane": "credit", "label": "風險等級?", "type": "decision" },
+    { "id": "collateral", "lane": "credit", "label": "評估擔保品" },
+    { "id": "review", "lane": "manager", "label": "主管審核" },
+    { "id": "approve", "lane": "manager", "label": "核准?", "type": "decision" },
+    { "id": "reject", "lane": "clerk", "label": "寄送婉拒通知" },
+    { "id": "contract", "lane": "clerk", "label": "準備合約" },
+    { "id": "sign", "lane": "applicant", "label": "簽署合約" },
+    { "id": "disburse", "lane": "clerk", "label": "撥款" },
+    { "id": "getmoney", "lane": "applicant", "label": "收到款項" },
+    { "id": "merge", "lane": "clerk", "label": "", "type": "merge" },
+    { "id": "archive", "lane": "clerk", "label": "歸檔" },
+    { "id": "e", "lane": "clerk", "label": "", "type": "final" }
   ],
   "edges": [
-    {
-      "id": "E1",
-      "from": "s",
-      "to": "fill"
-    },
-    {
-      "id": "E2",
-      "from": "fill",
-      "to": "submit"
-    },
-    {
-      "id": "E3",
-      "from": "submit",
-      "to": "recv"
-    },
-    {
-      "id": "E4",
-      "from": "recv",
-      "to": "docs"
-    },
-    {
-      "id": "E5",
-      "from": "docs",
-      "to": "ask",
-      "label": "[缺件]"
-    },
-    {
-      "id": "E6",
-      "from": "ask",
-      "to": "supply"
-    },
-    {
-      "id": "E7",
-      "from": "supply",
-      "to": "docs"
-    },
-    {
-      "id": "E8",
-      "from": "docs",
-      "to": "enter",
-      "label": "[齊全]"
-    },
-    {
-      "id": "E9",
-      "from": "enter",
-      "to": "score"
-    },
-    {
-      "id": "E10",
-      "from": "score",
-      "to": "risk"
-    },
-    {
-      "id": "E11",
-      "from": "risk",
-      "to": "collateral",
-      "label": "[高]"
-    },
-    {
-      "id": "E12",
-      "from": "risk",
-      "to": "review",
-      "label": "[低]"
-    },
-    {
-      "id": "E13",
-      "from": "collateral",
-      "to": "review"
-    },
-    {
-      "id": "E14",
-      "from": "review",
-      "to": "approve"
-    },
-    {
-      "id": "E15",
-      "from": "approve",
-      "to": "reject",
-      "label": "[否]"
-    },
-    {
-      "id": "E16",
-      "from": "approve",
-      "to": "contract",
-      "label": "[是]"
-    },
-    {
-      "id": "E17",
-      "from": "approve",
-      "to": "score",
-      "label": "[重新評估]"
-    },
-    {
-      "id": "E18",
-      "from": "contract",
-      "to": "sign"
-    },
-    {
-      "id": "E19",
-      "from": "sign",
-      "to": "disburse"
-    },
-    {
-      "id": "E20",
-      "from": "disburse",
-      "to": "getmoney"
-    },
-    {
-      "id": "E21",
-      "from": "getmoney",
-      "to": "merge"
-    },
-    {
-      "id": "E22",
-      "from": "reject",
-      "to": "merge"
-    },
-    {
-      "id": "E23",
-      "from": "merge",
-      "to": "archive"
-    },
-    {
-      "id": "E24",
-      "from": "archive",
-      "to": "e"
-    }
+    { "id": "E1", "from": "s", "to": "fill" },
+    { "id": "E2", "from": "fill", "to": "submit" },
+    { "id": "E3", "from": "submit", "to": "recv" },
+    { "id": "E4", "from": "recv", "to": "docs" },
+    { "id": "E5", "from": "docs", "to": "ask", "label": "[缺件]" },
+    { "id": "E6", "from": "ask", "to": "supply" },
+    { "id": "E7", "from": "supply", "to": "docs" },
+    { "id": "E8", "from": "docs", "to": "enter", "label": "[齊全]" },
+    { "id": "E9", "from": "enter", "to": "score" },
+    { "id": "E10", "from": "score", "to": "risk" },
+    { "id": "E11", "from": "risk", "to": "collateral", "label": "[高]" },
+    { "id": "E12", "from": "risk", "to": "review", "label": "[低]" },
+    { "id": "E13", "from": "collateral", "to": "review" },
+    { "id": "E14", "from": "review", "to": "approve" },
+    { "id": "E15", "from": "approve", "to": "reject", "label": "[否]" },
+    { "id": "E16", "from": "approve", "to": "contract", "label": "[是]" },
+    { "id": "E17", "from": "approve", "to": "score", "label": "[重新評估]" },
+    { "id": "E18", "from": "contract", "to": "sign" },
+    { "id": "E19", "from": "sign", "to": "disburse" },
+    { "id": "E20", "from": "disburse", "to": "getmoney" },
+    { "id": "E21", "from": "getmoney", "to": "merge" },
+    { "id": "E22", "from": "reject", "to": "merge" },
+    { "id": "E23", "from": "merge", "to": "archive" },
+    { "id": "E24", "from": "archive", "to": "e" }
   ]
 }

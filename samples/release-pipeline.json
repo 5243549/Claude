@@ -1,0 +1,42 @@
+{
+  "id": "release-pipeline",
+  "name": "Software Release Pipeline",
+  "has_saved_layout": false,
+  "swimlanes": [
+    { "id": "ops", "name": "Operations" },
+    { "id": "qa", "name": "QA Team" },
+    { "id": "product", "name": "Product" },
+    { "id": "eng", "name": "Engineering" }
+  ],
+  "nodes": [
+    { "id": "p1", "label": "Approve Scope", "swimlane": "product" },
+    { "id": "e1", "label": "Freeze Release Branch", "swimlane": "eng" },
+    { "id": "e2", "label": "Build Artifacts", "swimlane": "eng" },
+    { "id": "e3", "label": "Run Security Scan", "swimlane": "eng" },
+    { "id": "p2", "label": "Prepare Release Notes", "swimlane": "product" },
+    { "id": "q1", "label": "Deploy to QA Env", "swimlane": "qa" },
+    { "id": "q2", "label": "Run Regression Suite", "swimlane": "qa" },
+    { "id": "e4", "label": "Fix Blocking Defect", "swimlane": "eng" },
+    { "id": "o1", "label": "Stage Canary Rollout", "swimlane": "ops" },
+    { "id": "o2", "label": "Rollback Canary", "swimlane": "ops" },
+    { "id": "o3", "label": "Promote to Production", "swimlane": "ops" },
+    { "id": "p3", "label": "Announce Release", "swimlane": "product" }
+  ],
+  "edges": [
+    { "id": "r1", "source": "p1", "target": "e1" },
+    { "id": "r2", "source": "e1", "target": "e2" },
+    { "id": "r3", "source": "e1", "target": "e3" },
+    { "id": "r4", "source": "e1", "target": "p2" },
+    { "id": "r5", "source": "e2", "target": "q1" },
+    { "id": "r6", "source": "e3", "target": "q1" },
+    { "id": "r7", "source": "q1", "target": "q2" },
+    { "id": "r8", "source": "q2", "target": "e4", "label": "[failed]" },
+    { "id": "r9", "source": "e4", "target": "e2", "label": "[rebuild]" },
+    { "id": "r10", "source": "q2", "target": "o1", "label": "[passed]" },
+    { "id": "r11", "source": "p2", "target": "o1" },
+    { "id": "r12", "source": "o1", "target": "o2", "label": "[alert]" },
+    { "id": "r13", "source": "o2", "target": "e4" },
+    { "id": "r14", "source": "o1", "target": "o3", "label": "[healthy]" },
+    { "id": "r15", "source": "o3", "target": "p3" }
+  ]
+}
