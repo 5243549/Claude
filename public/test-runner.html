@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <title>Activity Diagram Studio — 自動化測試與實驗驗證器</title>
+  <style>
+    body { font: 13.5px/1.5 system-ui, sans-serif; max-width: 960px; margin: 24px auto; padding: 0 16px; color: #0f172a; background: #f8fafc; }
+    h1 { font-size: 20px; margin-bottom: 6px; }
+    .summary { padding: 12px 16px; border-radius: 8px; font-weight: 700; margin: 12px 0; }
+    .summary.pass { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+    .summary.fail { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+    ul { list-style: none; padding: 0; }
+    li { padding: 6px 10px; margin-bottom: 4px; background: #fff; border: 1px solid #e2e8f0; border-radius: 6px; }
+    li.ok::before { content: "PASS "; color: #16a34a; font-weight: 700; }
+    li.err { border-color: #f87171; background: #fef2f2; }
+    li.err::before { content: "FAIL "; color: #dc2626; font-weight: 700; }
+    table { width: 100%; border-collapse: collapse; background: #fff; margin-top: 12px; }
+    th, td { border: 1px solid #cbd5e1; padding: 6px 10px; text-align: right; font-variant-numeric: tabular-nums; }
+    th:first-child, td:first-child { text-align: left; }
+    th { background: #e2e8f0; }
+  </style>
+</head>
+<body>
+  <h1>Activity Diagram Studio — 自動化測試與演算法量化驗證</h1>
+  <div id="summary" class="summary">執行中…</div>
+  <ul id="results"></ul>
+  <h2>15 組範例（A 實務 6 + B 壓力 6 + C 壓力 3）— Naive vs. Hybrid Smart 排版品質對照</h2>
+  <div id="bench"></div>
+
+  <script src="js/layout-engine.js"></script>
+  <script src="js/model.js"></script>
+  <script src="js/samples.js"></script>
+  <script>
+    (function () {
+      const AL = window.ActivityLayout, M = window.ActivityModel, S = window.ActivitySamples;
+      const results = [];
+      function assert(cond, msg) { if (!cond) throw new Error(msg || 'Assertion failed'); }
+      function eq(a, b, msg) {
+        if (JSON.stringify(a) !== JSON.stringify(b)) {
+          throw new Error((msg ? msg + ': ' : '') + `expected ${JSON.stringify(b)}, got ${JSON.stringify(a)}`);
+        }
+      }
+      function run(name, fn) {
+        try { fn(); results.push({ name, ok: true }); }
+        catch (e) { results.push({ name, ok: false, err: e.message }); }
+      }
+
+      const inputs = [
+        ...S.list.map(s => S.get(s.name)),
+        S.randomDiagram({ nodes: 30, edges: 40, lanes: 4, seed: 1 }),
+        S.randomDiagram({ nodes: 30, edges: 40, lanes: 4, seed: 7 }),
+        S.randomDiagram({ nodes: 60, edges: 80, lanes: 5, seed: 2 }),
+        S.randomDiagram({ nodes: 100, edges: 140, lanes: 9, seed: 3 }),
+      ];
+
+      for (const inp of inputs) {
+        run(`不變量與正交性驗證：${inp.name}`, () => {
+          const out = AL.layout(inp);
+          const m = AL.computeMetrics(out);
+          eq(out.nodes.length, inp.nodes.length, '節點數一致');
+          eq(out.edges.length, inp.edges.length, '連線數一致');
+          eq(m.nodeOverlaps, 0, '節點零重疊');
+          eq(m.nodesOutsideLane, 0, '節點完全落在所屬泳道內');
+          eq(m.edgeNodeIntersections, 0, '箭頭零穿過無關節點');
+          // B/C 匯入的高密度壓力圖允許至多 2 處短共線接觸（已知限制，見 docs/comparison.md）
+          if (/^(b|c)-/.test(inp.name)) eq(m.collinearOverlaps <= 2, true, '壓力圖共線重疊 ≤ 2（實得 ' + m.collinearOverlaps + '）');
+          else eq(m.collinearOverlaps, 0, '箭頭線段零共線重疊');
+          const byId = new Map(out.nodes.map(n => [n.id, n]));
+          for (const e of out.edges) {
+            const pts = AL.edgePolyline(e, byId.get(e.from), byId.get(e.to));
+            for (let i = 0; i + 1 < pts.length; i++) {
+              assert(Math.abs(pts[i].x - pts[i + 1].x) < 0.01 || Math.abs(pts[i].y - pts[i + 1].y) < 0.01, `邊 ${e.id} 非正交`);
+            }
+          }
+        });
+      }
+
+      run('雙泳道（nLanes == 2）自動左右流向最佳化修復驗證', () => {
+        const out = AL.layout(S.get('small'));
+        eq(out.lanes[0].id, 'a', '起始泳道 Student 應排在左側');
+      });
+
+      run('Loan Application 迴圈邊無決策菱形頂端共線重疊驗證', () => {
+        const out = AL.layout(S.get('loan-application'));
+        const m = AL.computeMetrics(out);
+        eq(m.crossings, 0, '零交叉');
+        eq(m.collinearOverlaps, 0, '零共線重疊');
+      });
+
+      run('作業完整互動情境：移動 5 節點 + 換泳道 + 調 3 條邊 + 新增節點 → 存檔重開 100% 還原', () => {
+        const { doc } = M.prepare(S.get('order-fulfilment'));
+        ['browse', 'pack', 'pay', 'invoice', 'notify'].forEach((id, i) => {
+          const n = M.nodeById(doc, id);
+          M.moveNode(doc, id, n.x + 11 * (i + 1), n.y + 7 * (i + 1));
+        });
+        const ids = M.sortedLanes(doc).map(l => l.id);
+        [ids[0], ids[2]] = [ids[2], ids[0]];
+        M.reorderLanes(doc, ids);
+        for (const e of doc.edges.slice(0, 3)) {
+          const drag = M.beginSegmentDrag(doc, e, 0);
+          M.dragSegment(e, drag, drag.origin + 22);
+          M.endSegmentDrag(e, drag);
+        }
+        const added = M.addNode(doc, { label: 'Survey', lane: ids[1], cx: 300, cy: 1320 });
+        M.addEdge(doc, 'close', added.id);
+        const snap = doc => ({
+          lanes: M.sortedLanes(doc).map(l => [l.id, l.order, l.width]),
+          nodes: doc.nodes.map(n => [n.id, n.lane, n.x, n.y]),
+          edges: doc.edges.map(e => [e.id, e.waypoints, e.manual]),
+        });
+        const before = snap(doc);
+        const reopened = M.prepare(JSON.parse(JSON.stringify(M.serialize(doc))));
+        eq(reopened.mode, 'restored', '必須進入 restored 模式不重排');
+        eq(snap(reopened.doc), before, '幾何資料完全一致');
+      });
+
+      run('作業說明書 JSON 格式（含非空 waypoints 且無 sourcePort）無損還原驗證', () => {
+        const r = M.prepare({
+          nodes: [{ id: 'N1', lane: 'L1', x: 50, y: 120 }, { id: 'N2', lane: 'L2', x: 280, y: 240 }],
+          edges: [{ id: 'E1', from: 'N1', to: 'N2', waypoints: [{ x: 107, y: 195 }, { x: 337, y: 195 }] }],
+          lanes: [{ id: 'L1', order: 0 }, { id: 'L2', order: 1 }],
+        });
+        eq(r.mode, 'restored');
+        eq(r.doc.edges[0].waypoints, [{ x: 107, y: 195 }, { x: 337, y: 195 }]);
+      });
+
+      run('專案 A 格式（swimlanes / source / target / points）雙向相容驗證', () => {
+        const saved = M.prepare({
+          id: 'proj-a',
+          has_saved_layout: true,
+          swimlanes: [{ id: 's1', name: 'Client', order: 0, width: 220 }, { id: 's2', name: 'Service', order: 1, width: 220 }],
+          nodes: [
+            { id: 'a', swimlane: 's1', x: 40, y: 100, width: 140, height: 48 },
+            { id: 'b', swimlane: 's2', x: 260, y: 220, width: 140, height: 48 },
+          ],
+          edges: [
+            { id: 'e1', source: 'a', target: 'b', points: [{ x: 110, y: 148 }, { x: 110, y: 184 }, { x: 330, y: 184 }, { x: 330, y: 220 }] },
+          ],
+        });
+        eq(saved.mode, 'restored');
+        eq(saved.doc.edges[0].waypoints, [{ x: 110, y: 184 }, { x: 330, y: 184 }]);
+      });
+
+      run('重排泳道時自動修正反轉側邊連接埠（零穿越自身節點）', () => {
+        const { doc } = M.prepare(S.get('order-fulfilment'));
+        M.reorderLanes(doc, M.sortedLanes(doc).map(l => l.id).reverse());
+        const m = AL.computeMetrics(doc);
+        eq(m.edgeNodeIntersections, 0);
+      });
+
+      run('矩形節點模式（shapeMode = rect）切換零重疊與零穿刺驗證', () => {
+        const { doc } = M.prepare(S.get('order-fulfilment'), { shapeMode: 'rect' });
+        const m = AL.computeMetrics(doc, 'rect');
+        eq(m.nodeOverlaps, 0);
+        eq(m.edgeNodeIntersections, 0);
+      });
+
+      const failed = results.filter(r => !r.ok);
+      const sumEl = document.getElementById('summary');
+      sumEl.className = 'summary ' + (failed.length ? 'fail' : 'pass');
+      sumEl.textContent = failed.length
+        ? `測試失敗：${failed.length} / ${results.length} 項未通過`
+        : `全部通過：${results.length} / ${results.length} 項自動化測試 100% PASS`;
+      document.getElementById('results').innerHTML = results.map(r =>
+        `<li class="${r.ok ? 'ok' : 'err'}">${r.name}${r.err ? ' — ' + r.err : ''}</li>`
+      ).join('');
+
+      // Render benchmark table across all 6 samples
+      let rowsHtml = '<table><thead><tr><th>範例名稱</th><th>Naive 交叉</th><th>Smart 交叉</th><th>共線重疊</th><th>Naive 跨泳道</th><th>Smart 跨泳道</th><th>最佳泳道順序</th><th>耗時 (ms)</th></tr></thead><tbody>';
+      for (const item of S.list) {
+        const d = S.get(item.name);
+        const naive = AL.computeMetrics(AL.layout(d, { laneOrder: 'keep', crossingReduction: false }));
+        const smartOut = AL.layout(d);
+        const smart = AL.computeMetrics(smartOut);
+        rowsHtml += `<tr>
+          <td>${item.name}</td>
+          <td>${naive.crossings}</td>
+          <td><b>${smart.crossings}</b></td>
+          <td>${smart.collinearOverlaps}</td>
+          <td>${naive.laneSpan}</td>
+          <td><b>${smart.laneSpan}</b></td>
+          <td>${smartOut.layout.laneOrder.join(' → ')}</td>
+          <td>${smartOut.layout.timeMs}</td>
+        </tr>`;
+      }
+      rowsHtml += '</tbody></table>';
+      document.getElementById('bench').innerHTML = rowsHtml;
+      window.__testReport = { total: results.length, failed: failed.length, results };
+    }());
+  </script>
+</body>
+</html>

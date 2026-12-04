@@ -1,0 +1,485 @@
+{
+  "name": "b-payment-recovery",
+  "title": "9. 支付爭議與追回 Payment Recovery（B 壓力測試 · 32 節點 / 52 連線 / 5 泳道）",
+  "lanes": [
+    {
+      "id": "customer",
+      "name": "Customer"
+    },
+    {
+      "id": "ledger",
+      "name": "Ledger"
+    },
+    {
+      "id": "support",
+      "name": "Support"
+    },
+    {
+      "id": "bank",
+      "name": "Bank"
+    },
+    {
+      "id": "risk",
+      "name": "Risk"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "end",
+      "lane": "customer",
+      "label": "Acknowledge outcome",
+      "type": "final"
+    },
+    {
+      "id": "history",
+      "lane": "support",
+      "label": "Update case history",
+      "type": "action"
+    },
+    {
+      "id": "letter",
+      "lane": "customer",
+      "label": "Review customer letter",
+      "type": "action"
+    },
+    {
+      "id": "clear",
+      "lane": "ledger",
+      "label": "Reconcile transaction",
+      "type": "join"
+    },
+    {
+      "id": "feed",
+      "lane": "bank",
+      "label": "Report possible fraud",
+      "type": "action"
+    },
+    {
+      "id": "reserve",
+      "lane": "ledger",
+      "label": "Reserve disputed amount",
+      "type": "action"
+    },
+    {
+      "id": "decision",
+      "lane": "support",
+      "label": "Decide claim",
+      "type": "decision"
+    },
+    {
+      "id": "balance",
+      "lane": "ledger",
+      "label": "Check reconciliation",
+      "type": "action"
+    },
+    {
+      "id": "memo",
+      "lane": "support",
+      "label": "Attach evidence note",
+      "type": "action"
+    },
+    {
+      "id": "scoreNote",
+      "lane": "risk",
+      "label": "Record score",
+      "type": "action"
+    },
+    {
+      "id": "merchant",
+      "lane": "bank",
+      "label": "Check merchant response",
+      "type": "action"
+    },
+    {
+      "id": "ledgerProof",
+      "lane": "ledger",
+      "label": "Find settlement",
+      "type": "action"
+    },
+    {
+      "id": "riskProof",
+      "lane": "risk",
+      "label": "Collect risk signals",
+      "type": "action"
+    },
+    {
+      "id": "bankProof",
+      "lane": "bank",
+      "label": "Request charge data",
+      "type": "action"
+    },
+    {
+      "id": "customerProof",
+      "lane": "customer",
+      "label": "Gather receipt",
+      "type": "action"
+    },
+    {
+      "id": "classify",
+      "lane": "support",
+      "label": "Classify dispute",
+      "type": "decision"
+    },
+    {
+      "id": "claim",
+      "lane": "customer",
+      "label": "Submit dispute",
+      "type": "initial"
+    },
+    {
+      "id": "evidence",
+      "lane": "support",
+      "label": "Start evidence review",
+      "type": "fork"
+    },
+    {
+      "id": "known",
+      "lane": "ledger",
+      "label": "Find prior case",
+      "type": "action"
+    },
+    {
+      "id": "customerCheck",
+      "lane": "support",
+      "label": "Check receipt",
+      "type": "action"
+    },
+    {
+      "id": "bankCheck",
+      "lane": "bank",
+      "label": "Validate bank record",
+      "type": "action"
+    },
+    {
+      "id": "riskCheck",
+      "lane": "risk",
+      "label": "Score claim",
+      "type": "action"
+    },
+    {
+      "id": "ledgerCheck",
+      "lane": "ledger",
+      "label": "Verify settlement",
+      "type": "action"
+    },
+    {
+      "id": "combine",
+      "lane": "risk",
+      "label": "Combine findings",
+      "type": "join"
+    },
+    {
+      "id": "resolveFound",
+      "lane": "ledger",
+      "label": "Recover prior decision",
+      "type": "action"
+    },
+    {
+      "id": "urgent",
+      "lane": "customer",
+      "label": "Notify customer",
+      "type": "action"
+    },
+    {
+      "id": "refund",
+      "lane": "bank",
+      "label": "Send bank credit",
+      "type": "action"
+    },
+    {
+      "id": "deny",
+      "lane": "support",
+      "label": "Draft explanation",
+      "type": "action"
+    },
+    {
+      "id": "correct",
+      "lane": "ledger",
+      "label": "Correct statement",
+      "type": "action"
+    },
+    {
+      "id": "appeal",
+      "lane": "risk",
+      "label": "Check appeal eligibility",
+      "type": "action"
+    },
+    {
+      "id": "close",
+      "lane": "support",
+      "label": "Close dispute",
+      "type": "merge"
+    },
+    {
+      "id": "monitor",
+      "lane": "risk",
+      "label": "Monitor transaction",
+      "type": "action"
+    }
+  ],
+  "edges": [
+    {
+      "id": "E1",
+      "from": "claim",
+      "to": "classify"
+    },
+    {
+      "id": "E2",
+      "from": "classify",
+      "to": "evidence"
+    },
+    {
+      "id": "E3",
+      "from": "classify",
+      "to": "known"
+    },
+    {
+      "id": "E4",
+      "from": "evidence",
+      "to": "customerProof"
+    },
+    {
+      "id": "E5",
+      "from": "evidence",
+      "to": "bankProof"
+    },
+    {
+      "id": "E6",
+      "from": "evidence",
+      "to": "riskProof"
+    },
+    {
+      "id": "E7",
+      "from": "evidence",
+      "to": "ledgerProof"
+    },
+    {
+      "id": "E8",
+      "from": "customerProof",
+      "to": "customerCheck"
+    },
+    {
+      "id": "E9",
+      "from": "bankProof",
+      "to": "bankCheck"
+    },
+    {
+      "id": "E10",
+      "from": "riskProof",
+      "to": "riskCheck"
+    },
+    {
+      "id": "E11",
+      "from": "ledgerProof",
+      "to": "ledgerCheck"
+    },
+    {
+      "id": "E12",
+      "from": "customerCheck",
+      "to": "memo"
+    },
+    {
+      "id": "E13",
+      "from": "customerCheck",
+      "to": "merchant"
+    },
+    {
+      "id": "E14",
+      "from": "bankCheck",
+      "to": "merchant"
+    },
+    {
+      "id": "E15",
+      "from": "bankCheck",
+      "to": "balance"
+    },
+    {
+      "id": "E16",
+      "from": "riskCheck",
+      "to": "scoreNote"
+    },
+    {
+      "id": "E17",
+      "from": "riskCheck",
+      "to": "memo"
+    },
+    {
+      "id": "E18",
+      "from": "ledgerCheck",
+      "to": "balance"
+    },
+    {
+      "id": "E19",
+      "from": "ledgerCheck",
+      "to": "scoreNote"
+    },
+    {
+      "id": "E20",
+      "from": "merchant",
+      "to": "combine"
+    },
+    {
+      "id": "E21",
+      "from": "merchant",
+      "to": "urgent"
+    },
+    {
+      "id": "E22",
+      "from": "scoreNote",
+      "to": "combine"
+    },
+    {
+      "id": "E23",
+      "from": "memo",
+      "to": "combine"
+    },
+    {
+      "id": "E24",
+      "from": "memo",
+      "to": "urgent"
+    },
+    {
+      "id": "E25",
+      "from": "balance",
+      "to": "combine"
+    },
+    {
+      "id": "E26",
+      "from": "balance",
+      "to": "reserve"
+    },
+    {
+      "id": "E27",
+      "from": "known",
+      "to": "resolveFound"
+    },
+    {
+      "id": "E28",
+      "from": "combine",
+      "to": "decision"
+    },
+    {
+      "id": "E29",
+      "from": "combine",
+      "to": "feed"
+    },
+    {
+      "id": "E30",
+      "from": "resolveFound",
+      "to": "decision"
+    },
+    {
+      "id": "E31",
+      "from": "urgent",
+      "to": "letter"
+    },
+    {
+      "id": "E32",
+      "from": "decision",
+      "to": "refund"
+    },
+    {
+      "id": "E33",
+      "from": "decision",
+      "to": "deny"
+    },
+    {
+      "id": "E34",
+      "from": "decision",
+      "to": "appeal"
+    },
+    {
+      "id": "E35",
+      "from": "reserve",
+      "to": "correct"
+    },
+    {
+      "id": "E36",
+      "from": "feed",
+      "to": "appeal"
+    },
+    {
+      "id": "E37",
+      "from": "feed",
+      "to": "monitor"
+    },
+    {
+      "id": "E38",
+      "from": "refund",
+      "to": "clear"
+    },
+    {
+      "id": "E39",
+      "from": "refund",
+      "to": "letter"
+    },
+    {
+      "id": "E40",
+      "from": "deny",
+      "to": "letter"
+    },
+    {
+      "id": "E41",
+      "from": "deny",
+      "to": "history"
+    },
+    {
+      "id": "E42",
+      "from": "correct",
+      "to": "clear"
+    },
+    {
+      "id": "E43",
+      "from": "appeal",
+      "to": "history"
+    },
+    {
+      "id": "E44",
+      "from": "appeal",
+      "to": "monitor"
+    },
+    {
+      "id": "E45",
+      "from": "clear",
+      "to": "close"
+    },
+    {
+      "id": "E46",
+      "from": "letter",
+      "to": "close"
+    },
+    {
+      "id": "E47",
+      "from": "history",
+      "to": "close"
+    },
+    {
+      "id": "E48",
+      "from": "close",
+      "to": "end"
+    },
+    {
+      "id": "E49",
+      "from": "monitor",
+      "to": "end"
+    },
+    {
+      "id": "E50",
+      "from": "merchant",
+      "to": "bankProof",
+      "label": "Request updated record"
+    },
+    {
+      "id": "E51",
+      "from": "appeal",
+      "to": "evidence",
+      "label": "Reopen investigation"
+    },
+    {
+      "id": "E52",
+      "from": "clear",
+      "to": "ledgerCheck",
+      "label": "Retry reconciliation"
+    }
+  ]
+}

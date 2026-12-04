@@ -1,0 +1,183 @@
+{
+  "name": "b-incident",
+  "title": "12. 事件回應 Incident Response（B 範例 · 13 節點 / 15 連線 / 4 泳道）",
+  "lanes": [
+    {
+      "id": "monitor",
+      "name": "Monitoring"
+    },
+    {
+      "id": "legal",
+      "name": "Compliance"
+    },
+    {
+      "id": "restore",
+      "name": "Operations"
+    },
+    {
+      "id": "respond",
+      "name": "Response team"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "alarm",
+      "lane": "monitor",
+      "label": "Detect incident",
+      "type": "initial"
+    },
+    {
+      "id": "triage",
+      "lane": "respond",
+      "label": "Triage incident",
+      "type": "decision"
+    },
+    {
+      "id": "ignore",
+      "lane": "monitor",
+      "label": "Log false alarm",
+      "type": "action"
+    },
+    {
+      "id": "fork",
+      "lane": "respond",
+      "label": "Mobilize response",
+      "type": "fork"
+    },
+    {
+      "id": "restoreNode",
+      "lane": "restore",
+      "label": "Restore service",
+      "type": "action"
+    },
+    {
+      "id": "gather",
+      "lane": "respond",
+      "label": "Collect evidence",
+      "type": "action"
+    },
+    {
+      "id": "notify",
+      "lane": "legal",
+      "label": "Notify compliance",
+      "type": "action"
+    },
+    {
+      "id": "verify",
+      "lane": "restore",
+      "label": "Verify recovery",
+      "type": "decision"
+    },
+    {
+      "id": "report",
+      "lane": "legal",
+      "label": "Review evidence",
+      "type": "action"
+    },
+    {
+      "id": "join",
+      "lane": "respond",
+      "label": "Confirm resolution",
+      "type": "join"
+    },
+    {
+      "id": "close",
+      "lane": "monitor",
+      "label": "Close incident",
+      "type": "final"
+    },
+    {
+      "id": "audit",
+      "lane": "legal",
+      "label": "Archive case",
+      "type": "final"
+    },
+    {
+      "id": "review",
+      "lane": "legal",
+      "label": "Review templates",
+      "type": "action"
+    }
+  ],
+  "edges": [
+    {
+      "id": "E1",
+      "from": "alarm",
+      "to": "triage"
+    },
+    {
+      "id": "E2",
+      "from": "triage",
+      "to": "ignore",
+      "label": "False alarm"
+    },
+    {
+      "id": "E3",
+      "from": "triage",
+      "to": "fork",
+      "label": "Incident"
+    },
+    {
+      "id": "E4",
+      "from": "fork",
+      "to": "restoreNode"
+    },
+    {
+      "id": "E5",
+      "from": "fork",
+      "to": "gather"
+    },
+    {
+      "id": "E6",
+      "from": "fork",
+      "to": "notify"
+    },
+    {
+      "id": "E7",
+      "from": "restoreNode",
+      "to": "verify"
+    },
+    {
+      "id": "E8",
+      "from": "verify",
+      "to": "restoreNode",
+      "label": "Retry"
+    },
+    {
+      "id": "E9",
+      "from": "gather",
+      "to": "report"
+    },
+    {
+      "id": "E10",
+      "from": "notify",
+      "to": "report"
+    },
+    {
+      "id": "E11",
+      "from": "verify",
+      "to": "join",
+      "label": "Recovered"
+    },
+    {
+      "id": "E12",
+      "from": "report",
+      "to": "join"
+    },
+    {
+      "id": "E13",
+      "from": "join",
+      "to": "close"
+    },
+    {
+      "id": "E14",
+      "from": "ignore",
+      "to": "close"
+    },
+    {
+      "id": "E15",
+      "from": "close",
+      "to": "audit"
+    }
+  ]
+}

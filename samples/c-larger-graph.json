@@ -1,0 +1,295 @@
+{
+  "name": "c-larger-graph",
+  "title": "15. C 壓力測試 larger_graph（24 節點 / 25 連線 / 4 泳道）",
+  "lanes": [
+    {
+      "id": "L3",
+      "name": "L3"
+    },
+    {
+      "id": "L1",
+      "name": "L1"
+    },
+    {
+      "id": "L4",
+      "name": "L4"
+    },
+    {
+      "id": "L2",
+      "name": "L2"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "N00",
+      "lane": "L1",
+      "label": "Task N00",
+      "type": "action"
+    },
+    {
+      "id": "N01",
+      "lane": "L2",
+      "label": "Task N01",
+      "type": "action"
+    },
+    {
+      "id": "N02",
+      "lane": "L3",
+      "label": "Task N02",
+      "type": "action"
+    },
+    {
+      "id": "N03",
+      "lane": "L4",
+      "label": "Task N03",
+      "type": "action"
+    },
+    {
+      "id": "N04",
+      "lane": "L2",
+      "label": "Task N04",
+      "type": "action"
+    },
+    {
+      "id": "N05",
+      "lane": "L3",
+      "label": "Task N05",
+      "type": "action"
+    },
+    {
+      "id": "N06",
+      "lane": "L4",
+      "label": "Task N06",
+      "type": "action"
+    },
+    {
+      "id": "N07",
+      "lane": "L1",
+      "label": "Task N07",
+      "type": "action"
+    },
+    {
+      "id": "N08",
+      "lane": "L3",
+      "label": "Task N08",
+      "type": "action"
+    },
+    {
+      "id": "N09",
+      "lane": "L4",
+      "label": "Task N09",
+      "type": "action"
+    },
+    {
+      "id": "N10",
+      "lane": "L1",
+      "label": "Task N10",
+      "type": "action"
+    },
+    {
+      "id": "N11",
+      "lane": "L2",
+      "label": "Task N11",
+      "type": "action"
+    },
+    {
+      "id": "N12",
+      "lane": "L4",
+      "label": "Task N12",
+      "type": "action"
+    },
+    {
+      "id": "N13",
+      "lane": "L1",
+      "label": "Task N13",
+      "type": "action"
+    },
+    {
+      "id": "N14",
+      "lane": "L2",
+      "label": "Task N14",
+      "type": "action"
+    },
+    {
+      "id": "N15",
+      "lane": "L3",
+      "label": "Task N15",
+      "type": "action"
+    },
+    {
+      "id": "N16",
+      "lane": "L1",
+      "label": "Task N16",
+      "type": "action"
+    },
+    {
+      "id": "N17",
+      "lane": "L2",
+      "label": "Task N17",
+      "type": "action"
+    },
+    {
+      "id": "N18",
+      "lane": "L3",
+      "label": "Task N18",
+      "type": "action"
+    },
+    {
+      "id": "N19",
+      "lane": "L4",
+      "label": "Task N19",
+      "type": "action"
+    },
+    {
+      "id": "N20",
+      "lane": "L2",
+      "label": "Task N20",
+      "type": "action"
+    },
+    {
+      "id": "N21",
+      "lane": "L3",
+      "label": "Task N21",
+      "type": "action"
+    },
+    {
+      "id": "N22",
+      "lane": "L4",
+      "label": "Task N22",
+      "type": "action"
+    },
+    {
+      "id": "N23",
+      "lane": "L1",
+      "label": "Task N23",
+      "type": "action"
+    }
+  ],
+  "edges": [
+    {
+      "id": "E1",
+      "from": "N00",
+      "to": "N04"
+    },
+    {
+      "id": "E2",
+      "from": "N01",
+      "to": "N05"
+    },
+    {
+      "id": "E3",
+      "from": "N02",
+      "to": "N06"
+    },
+    {
+      "id": "E4",
+      "from": "N03",
+      "to": "N07"
+    },
+    {
+      "id": "E5",
+      "from": "N04",
+      "to": "N08"
+    },
+    {
+      "id": "E6",
+      "from": "N05",
+      "to": "N09"
+    },
+    {
+      "id": "E7",
+      "from": "N06",
+      "to": "N10"
+    },
+    {
+      "id": "E8",
+      "from": "N07",
+      "to": "N11"
+    },
+    {
+      "id": "E9",
+      "from": "N08",
+      "to": "N12"
+    },
+    {
+      "id": "E10",
+      "from": "N09",
+      "to": "N13"
+    },
+    {
+      "id": "E11",
+      "from": "N10",
+      "to": "N14"
+    },
+    {
+      "id": "E12",
+      "from": "N11",
+      "to": "N15"
+    },
+    {
+      "id": "E13",
+      "from": "N12",
+      "to": "N16"
+    },
+    {
+      "id": "E14",
+      "from": "N13",
+      "to": "N17"
+    },
+    {
+      "id": "E15",
+      "from": "N14",
+      "to": "N18"
+    },
+    {
+      "id": "E16",
+      "from": "N15",
+      "to": "N19"
+    },
+    {
+      "id": "E17",
+      "from": "N16",
+      "to": "N20"
+    },
+    {
+      "id": "E18",
+      "from": "N17",
+      "to": "N21"
+    },
+    {
+      "id": "E19",
+      "from": "N18",
+      "to": "N22"
+    },
+    {
+      "id": "E20",
+      "from": "N19",
+      "to": "N23"
+    },
+    {
+      "id": "E21",
+      "from": "N00",
+      "to": "N09"
+    },
+    {
+      "id": "E22",
+      "from": "N03",
+      "to": "N14"
+    },
+    {
+      "id": "E23",
+      "from": "N06",
+      "to": "N19"
+    },
+    {
+      "id": "E24",
+      "from": "N08",
+      "to": "N13"
+    },
+    {
+      "id": "E25",
+      "from": "N23",
+      "to": "N07"
+    }
+  ]
+}

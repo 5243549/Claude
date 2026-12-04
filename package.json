@@ -1,14 +1,17 @@
 {
-  "name": "activity-diagram-layout",
-  "version": "1.0.0",
-  "description": "Smart initial layout, interactive editing and layout persistence for UML activity diagrams with swimlanes",
+  "name": "activity-diagram-studio",
+  "version": "3.0.0",
+  "description": "Integrated (A+B+C) Smart Initial Placement, Interactive Editor & Lossless Layout Persistence for UML Activity Diagrams with Swimlanes",
   "private": true,
   "license": "MIT",
   "scripts": {
     "start": "node server.js",
     "test": "node --test tests/*.test.js",
     "bench": "node tools/benchmark.js --md docs/benchmark.md",
-    "samples": "node tools/export-samples.js"
+    "samples": "node tools/export-samples.js",
+    "images": "node tools/make-images.js"
   },
-  "engines": { "node": ">=18" }
+  "engines": {
+    "node": ">=18"
+  }
 }
